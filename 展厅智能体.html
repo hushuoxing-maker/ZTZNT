@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>展厅全维设计大师 · 完整墙面材质库 | 1-50组 · 正立面引擎</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0e16;
+            font-family: 'Inter', 'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #eef2ff;
+            padding: 1.2rem;
+        }
+
+        .master-container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(0,0,0,0.75), rgba(20,24,45,0.9)), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBmaWxsPSIjMjIyYTM1IiBmaWxsLW9wYWNpdHk9IjAuMjAiIGQ9Ik0wIDBoNDB2NDBIMHoiLz48cGF0aCBzdHJva2U9IiM0NDU1NjUiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTUgNWwzMCAzME0zNSA1TDUgMzUiLz48L3N2Zz4=');
+            background-repeat: repeat;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+        }
+        .hero-banner h1 {
+            font-size: 2rem;
+            background: linear-gradient(120deg, #E4C580, #F3E5AB);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-banner .sub {
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            color: #cbd5e6;
+            border-left: 3px solid #D4AF37;
+            padding-left: 1rem;
+        }
+
+        .top-input-card {
+            background: rgba(14, 18, 27, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+        .input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        .input-group label {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #D4AF37;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+        .input-group input {
+            width: 100%;
+            background: #0c0f18;
+            border: 1px solid #2a2e3c;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            color: white !important;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
+        }
+
+        .section-card {
+            background: rgba(14, 18, 27, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #D4AF37;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+        .btn-group-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+        .opt-btn {
+            background: #1a1f2c;
+            border: 1px solid #2f3545;
+            padding: 0.3rem 0.9rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #cbd5e6;
+            white-space: nowrap;
+        }
+        .opt-btn.active {
+            background: #D4AF37;
+            color: #0a0c12;
+            border-color: #D4AF37;
+            font-weight: 600;
+        }
+        .color-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1e2538;
+            border: 1px solid #3a4055;
+            border-radius: 2rem;
+            padding: 0.2rem 0.8rem 0.2rem 0.4rem;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .color-swatch {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 1px rgba(255,255,200,0.4);
+        }
+        .color-btn.active {
+            background: #2a334f;
+            border-color: #D4AF37;
+            box-shadow: 0 0 4px #D4AF37;
+        }
+        .two-columns, .three-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .col {
+            flex: 1;
+            min-width: 260px;
+        }
+        .generate-bar {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            background: rgba(0,0,0,0.3);
+            border-radius: 1.5rem;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+        }
+        .group-slider {
+            flex: 2;
+            min-width: 180px;
+        }
+        .group-slider label {
+            font-size: 0.7rem;
+            color: #D4AF37;
+        }
+        input[type="range"] {
+            width: 100%;
+            background: #2a2f3c;
+            height: 4px;
+            border-radius: 10px;
+        }
+        .group-slider span {
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .generate-btn {
+            background: linear-gradient(95deg, #D4AF37 0%, #B88A1A 100%);
+            border: none;
+            border-radius: 2rem;
+            padding: 0.6rem 1.8rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0a0c12;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .generate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+        }
+        .output-area {
+            background: #0b0f17;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(212,175,55,0.3);
+            margin-top: 1rem;
+        }
+        .output-header {
+            background: #11161f;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #262d3a;
+        }
+        .copy-all-btn {
+            background: #1e2535;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            color: #D4AF37;
+            cursor: pointer;
+        }
+        .summary-card {
+            background: #0a0e16;
+            margin: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-left: 4px solid #D4AF37;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+        }
+        .prompts-grid {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 650px;
+            overflow-y: auto;
+        }
+        .prompt-card {
+            background: #11161f;
+            border-radius: 1rem;
+            border: 1px solid #252c38;
+        }
+        .card-header {
+            background: #181f2b;
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 1rem 1rem 0 0;
+        }
+        .design-name {
+            font-weight: 600;
+            color: #E4C580;
+            font-size: 0.8rem;
+        }
+        .copy-single {
+            background: #252e3c;
+            border: none;
+            padding: 0.2rem 0.7rem;
+            border-radius: 1rem;
+            color: #D4AF37;
+            cursor: pointer;
+        }
+        .prompt-text {
+            padding: 0.7rem 1rem;
+            font-family: monospace;
+            font-size: 0.72rem;
+            line-height: 1.4;
+            color: #cfdef5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .toast-message {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #D4AF37;
+            color: #0a0c12;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 9999;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            color: #6a758f;
+        }
+        @media (max-width: 800px) {
+            .opt-btn, .color-btn { font-size: 0.65rem; }
+            .top-input-card { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+<div class="master-container">
+    <div class="hero-banner">
+        <h1>🏛️ 展厅全维设计大师 | 完整墙面材质库</h1>
+        <div class="sub">全系统按钮 · 1~50组自由生成 · 双重复制机制 · 零透视正视图</div>
+    </div>
+
+    <!-- 展厅名称 + 其他需求/材质定制 移至最上方 -->
+    <div class="top-input-card">
+        <div class="input-group">
+            <label>🏷️ 展厅名称 / 主题</label>
+            <input type="text" id="exhibitionName" value="无界·数字星穹" placeholder="例：星海未来科技馆">
+        </div>
+        <div class="input-group">
+            <label>➕ 其他需求 / 材质定制（可选）</label>
+            <input type="text" id="otherReq" placeholder="例：超白玻璃、镜面不锈钢、全息投影">
+        </div>
+    </div>
+
+    <!-- 展厅分类 + 风格系统 -->
+    <div class="section-card">
+        <div class="section-title">📂 展厅设计总分类（母类+二级）</div>
+        <div class="btn-group-flex" id="primaryCatGroup"></div>
+        <div class="btn-group-flex" id="secondaryCatGroup"></div>
+        <div class="section-title" style="margin-top: 8px;">🎨 风格系统（Style System）</div>
+        <div class="btn-group-flex" id="styleSystemGroup"></div>
+    </div>
+
+    <!-- 系统数据库区域（地面/顶面/金属/玻璃/发光/工艺/尺寸/灯光/色温/氛围/墙面/颜色） -->
+    <div class="three-grid">
+        <div class="col">
+            <div class="section-card"><div class="section-title">🪨 地面系统数据库</div><div class="btn-group-flex" id="floorSysGroup"></div></div>
+            <div class="section-card"><div class="section-title">☁️ 顶面系统数据库</div><div class="btn-group-flex" id="ceilingSysGroup"></div></div>
+            <div class="section-card"><div class="section-title">⚙️ 金属系统数据库</div><div class="btn-group-flex" id="metalSysGroup"></div></div>
+        </div>
+        <div class="col">
+            <div class="section-card"><div class="section-title">🔮 玻璃/透明系统</div><div class="btn-group-flex" id="glassSysGroup"></div></div>
+            <div class="section-card"><div class="section-title">💡 发光材质系统</div><div class="btn-group-flex" id="lightMaterialSysGroup"></div></div>
+            <div class="section-card"><div class="section-title">🛠️ 展厅工艺系统</div><div class="btn-group-flex" id="craftSysGroup"></div></div>
+        </div>
+        <div class="col">
+            <div class="section-card"><div class="section-title">📐 展厅尺寸系统</div><div class="btn-group-flex" id="dimensionSysGroup"></div></div>
+            <div class="section-card"><div class="section-title">💡 灯光类型系统</div><div class="btn-group-flex" id="lightingTypeGroup"></div></div>
+            <div class="section-card"><div class="section-title">🌡️ 色温体系</div><div class="btn-group-flex" id="cctGroup"></div></div>
+        </div>
+    </div>
+    <div class="two-columns">
+        <div class="col">
+            <div class="section-card"><div class="section-title">✨ 展厅氛围系统</div><div class="btn-group-flex" id="ambienceGroup"></div></div>
+            <div class="section-card"><div class="section-title" style="font-size:0.7rem;">🧱 墙面材质系统（完整库 · 可多选）</div>
+                <div class="btn-group-flex" id="wallMaterialGroup" style="max-height: 280px; overflow-y: auto; border: 1px solid #2a2f3c; border-radius: 1rem; padding: 0.5rem; background: rgba(0,0,0,0.2);"></div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="section-card"><div class="section-title">🎨 颜色系统 · 色块+文字</div><div class="btn-group-flex" id="colorPaletteGroup" style="flex-wrap: wrap; gap: 6px;"></div></div>
+        </div>
+    </div>
+
+    <!-- 生成数量控制 + 生成按钮 -->
+    <div class="generate-bar">
+        <div class="group-slider">
+            <label>📊 生成组数 (1~50): <span id="groupCountValue">20</span></label>
+            <input type="range" id="groupCountSlider" min="1" max="50" value="20" step="1">
+        </div>
+        <button class="generate-btn" id="generateBtn">✦ 生成 正立面 展厅方案 ✦</button>
+        <button class="generate-btn" id="resetSelectionBtn" style="background: #2a2f3c; color:#D4AF37;">↺ 重置全部选择</button>
+    </div>
+
+    <div class="output-area">
+        <div class="output-header">
+            <h3 style="font-size:0.9rem;">📐 正立面全览 (Front Elevation · 零透视)</h3>
+            <button class="copy-all-btn" id="copyAllBtn">📋 复制全部提示词</button>
+        </div>
+        <div id="dynamicContent">
+            <div class="summary-card">⚜️ 点击「生成」按钮，将根据当前所有选中参数生成1~50组独立提示词</div>
+            <div class="prompts-grid" style="text-align:center; padding:2rem;">✨ 配置完成点击生成 ✨</div>
+        </div>
+    </div>
+    <footer>正视图强制关键词：front view · orthographic · full frontal elevation · straight on · 立体厚度/材质倒角可见</footer>
+</div>
+
+<script>
+    // ======================= 展厅分类 =======================
+    const primaryMap = {
+        "企业展厅": ["企业文化馆", "品牌馆", "荣誉馆"], "科技展厅": ["AI展厅", "机器人展厅", "芯片科技馆", "未来科技馆"],
+        "数字展厅": ["沉浸式体验馆", "互动多媒体厅", "数字艺术馆"], "博物馆展厅": ["历史博物馆", "文化博物馆", "文物展厅"],
+        "党建展厅": ["红色文化馆", "党史教育馆"], "文旅展厅": ["城市规划馆", "旅游体验馆"], "汽车展厅": ["新能源展厅", "豪车馆", "4S概念厅"],
+        "房地产展厅": ["沙盘展示厅", "样板间概念馆"], "产品展厅": ["手机科技馆", "家电展厅", "工业设备馆"], "商业快闪展厅": ["商场中庭快闪", "IP主题展"],
+        "艺术展厅": ["美术馆", "当代艺术馆"], "医疗展厅": ["健康科技馆", "智慧医疗展厅"], "教育展厅": ["校史馆", "未来教育馆"],
+        "军事展厅": ["国防馆", "航空科技馆"], "新中式展厅": ["茶文化馆", "国潮风尚厅"], "珠宝奢侈品展厅": ["高端精品厅", "珠宝艺术馆"],
+        "非遗文化展厅": ["民俗工艺馆", "传统非遗馆"]
+    };
+    const primaryKeys = Object.keys(primaryMap);
+
+    const styleSystemList = ["未来科技风", "AI数字展厅", "元宇宙展厅", "赛博朋克", "数据流风格", "品牌企业展厅", "产品发布展厅", "零售体验馆", "商业快闪展厅", "博物馆风格", "红色党建展厅", "非遗文化馆", "城市规划馆", "当代艺术展", "极简艺术空间", "沉浸式艺术馆", "新中式展厅", "国潮文化空间", "东方禅意空间"];
+
+    const floorSys = ["环氧自流平（工业/科技）", "金刚砂耐磨地坪", "PVC商用地胶", "SPC锁扣地板", "复合强化地板", "水磨石（商业/文化）", "微水泥地面", "岩板地面（高端）", "仿石瓷砖", "透光水泥", "黑色镜面石材", "意大利大理石（卡拉拉/爵士白）", "定制拼花地面（LOGO）", "金属嵌条地面导视", "LED互动地面", "防静电地板", "防滑橡胶地面", "模块化拼装地板", "软包地面"];
+    const ceilingSys = ["石膏板平顶", "双层石膏吊顶", "铝扣板吊顶", "PVC吊顶（临展）", "黑色喷漆裸顶（工业风）", "铝方通吊顶", "开放式管线顶", "格栅吊顶", "曲面造型吊顶", "波浪形吊顶", "镂空结构吊顶", "分区悬浮顶设计", "光带嵌入式顶面", "LED星空顶", "光纤星点顶", "全息投影顶", "灯膜柔光顶", "动态RGB天幕"];
+    const metalSys = ["铝型材", "镀锌钢板", "铁艺结构", "不锈钢304/201", "拉丝不锈钢", "镜面不锈钢", "喷砂不锈钢", "阳极氧化铝", "烤漆金属板", "黑钛不锈钢", "香槟金不锈钢", "玫瑰金金属", "铜拉丝板", "古铜做旧金属", "镂空金属板", "激光切割造型板", "金属网结构", "参数化金属曲面", "模块化拼接金属"];
+    const glassSys = ["普通透明玻璃", "超白玻璃（展厅标准）", "钢化玻璃", "磨砂玻璃", "长虹玻璃", "灰玻", "彩釉玻璃", "喷砂图案玻璃", "调光玻璃（通电透明/雾化）", "LED显示玻璃", "透明屏玻璃", "互动触控玻璃", "亚克力板（透明/磨砂/发光）", "PC耐力板", "树脂透明结构体", "光学树脂板"];
+    const lightMaterialSys = ["LED灯带", "筒灯", "射灯", "面板灯", "亚克力发光字", "灯箱布（软膜灯箱）", "导光板", "霓虹灯管", "光纤灯系统", "洗墙灯", "地脚灯", "嵌入式线性灯", "悬浮灯带", "轮廓光系统", "RGB动态灯光系统", "感应互动发光地面", "LED屏幕墙", "裸眼3D光幕", "全息投影光场"];
+    const craftSys = ["UV喷绘", "丝印工艺", "UV平板打印", "雕刻切割（CNC）", "激光切割", "烤漆工艺（汽车级）", "氟碳喷涂", "电镀（金/银/铜）", "氧化处理", "做旧工艺", "无缝拼接", "隐藏式收口", "模块化装配", "卡扣式结构", "可拆卸展陈系统", "3D浮雕雕刻", "微雕工艺", "光影雕刻", "参数化曲面加工", "数控一体化加工"];
+    const dimensionSys = ["小型展厅 100–300㎡", "中型展厅 300–1000㎡", "大型展厅 1000–5000㎡", "超大型展馆 5000㎡+", "层高3.2m–4.5m常规", "层高4m–6m商业展厅", "层高6m–12m科技馆", "层高12m–30m+展览中心", "展柜高900–1200mm", "展墙高2400–3600mm", "信息墙1800–2400mm", "主视觉墙3000–6000mm", "单人通道900mm", "双人通道1200–1500mm", "主动线1800–3000mm", "展馆主通道3000–6000mm"];
+    const lightingTypes = ["筒灯(均匀)", "面板灯(大面积)", "轨道射灯(重点)", "线性灯(导视)", "洗墙灯(墙面拉伸)", "地脚灯(导向)", "星空灯(沉浸)", "RGB全彩互动"];
+    const cctOptions = ["3000K 暖光(奢华/文化)", "4000K 中性光(商业)", "6000K 冷白(科技)", "RGB动态变色(展演)"];
+    const ambienceOptions = ["沉浸式", "未来感", "高级感", "科技感", "国潮感", "艺术感", "仪式感", "极简感", "赛博朋克", "东方禅意", "元宇宙", "光影艺术"];
+
+    // ======================= 墙面材质系统（完整列表，严格按照用户输入，未删减修改）=======================
+    const wallMaterials = [
+        "乳胶漆", "哑光乳胶漆", "丝绒乳胶漆", "抗污乳胶漆", "防霉乳胶漆", "净味乳胶漆", "艺术漆", "微水泥", "雅晶石", "威尼斯灰泥", "肌理漆", "洞石漆", "金属艺术漆", "砂岩漆", "稻草漆", "夯土漆", "贝壳粉艺术漆", "马来漆", "仿石漆", "仿清水混凝土漆", "硅藻泥", "矿物涂料", "水泥漆", "石灰基涂料", "浮雕漆", "裂纹漆", "珠光漆", "金属颗粒漆",
+        "木饰面", "天然木皮", "科技木皮", "胡桃木饰面", "白橡木饰面", "柚木饰面", "樱桃木饰面", "黑檀木饰面", "烟熏木饰面", "碳化木饰面", "开放漆木饰面", "封闭漆木饰面", "高光木饰面", "木格栅", "竖向木格栅", "横向木格栅", "弧形木格栅", "参数化木格栅", "穿孔木饰面", "吸音木板", "生态木", "竹木纤维板", "KD板", "木纹铝板", "木纹金属板",
+        "不锈钢板", "拉丝不锈钢", "镜面不锈钢", "黑钛不锈钢", "香槟金不锈钢", "古铜不锈钢", "玫瑰金不锈钢", "水波纹不锈钢", "蚀刻不锈钢", "镂空不锈钢", "蜂窝不锈钢", "铝单板", "冲孔铝板", "穿孔铝板", "铝蜂窝板", "波纹铝板", "氧化铝板", "氟碳铝板", "烤漆金属板", "镀锌钢板", "铁艺板", "铜板", "黄铜板", "红铜板", "钛金板", "参数化金属墙", "金属网墙", "金属折板墙", "金属波浪墙",
+        "石材墙", "天然大理石", "爵士白", "鱼肚白", "雪花白", "黑白根", "奢石", "洞石", "砂岩", "花岗岩", "火烧石", "水磨石", "岩板", "人造石", "石英石", "亚克力石材", "玉石板", "透光石", "文化石", "蘑菇石", "粗矿石墙",
+        "超白玻璃", "钢化玻璃", "夹胶玻璃", "灰玻", "茶玻", "长虹玻璃", "磨砂玻璃", "彩釉玻璃", "水纹玻璃", "夹丝玻璃", "压花玻璃", "渐变玻璃", "调光玻璃", "LED玻璃", "透明显示玻璃", "互动触控玻璃", "亚克力板", "透明亚克力", "磨砂亚克力", "发光亚克力", "导光亚克力", "PC耐力板", "树脂板", "光学树脂板",
+        "软膜灯箱", "UV灯膜", "柔光灯膜", "透光膜", "发光灯箱墙", "LED拼接墙", "小间距LED墙", "裸眼3D墙", "数字媒体墙", "投影互动墙", "全息投影墙", "全息纱幕墙", "光影艺术墙", "感应互动墙", "霓虹灯墙", "灯带发光墙", "线性灯发光墙", "像素灯墙", "动态RGB灯光墙",
+        "皮革硬包", "PU硬包", "超纤皮硬包", "布艺软包", "吸音软包", "聚酯纤维吸音板", "穿孔吸音板", "陶铝吸音板", "木丝吸音板", "玻镁吸音板", "海藻泥吸音墙",
+        "绿植墙", "苔藓植物墙", "仿真植物墙", "水景墙", "流水艺术墙", "参数化艺术墙", "曲面艺术墙", "雕刻艺术墙", "浮雕墙", "CNC雕刻墙", "激光雕刻墙", "3D打印艺术墙", "装置艺术墙", "机械动态墙", "AI数字纹理墙",
+        "模块化展示墙", "磁吸展示墙", "快装展墙", "喷绘墙", "UV高清喷绘墙", "写真墙", "灯布墙", "卡布灯箱墙", "磁吸画面墙", "企业文化墙", "LOGO形象墙", "时间轴文化墙", "荣誉墙", "发光字墙", "党建文化墙", "国潮艺术墙", "新中式山水墙", "赛博朋克发光墙", "未来科技数据墙", "宇宙星空墙", "沉浸式数字艺术墙"
+    ];
+
+    // 颜色系统完整色块
+    const colorPalette = [
+        { name:"深空蓝", hex:"#0B1F3A", group:"科技" },{ name:"电光蓝", hex:"#0066FF", group:"科技" },{ name:"星际黑", hex:"#111111", group:"科技" },{ name:"数字紫", hex:"#6A5CFF", group:"科技" },{ name:"冷银灰", hex:"#BFC7D5", group:"科技" },{ name:"雾白", hex:"#F0F4FA", group:"科技" },
+        { name:"黑金", hex:"#1E1A0C", group:"高端商务" },{ name:"香槟金", hex:"#D4AF37", group:"高端商务" },{ name:"深咖", hex:"#5C3A21", group:"高端商务" },{ name:"墨黑", hex:"#1A1A1A", group:"高端商务" },{ name:"酒红", hex:"#8B0000", group:"高端商务" },{ name:"珍珠白", hex:"#F8F8FC", group:"高端商务" },
+        { name:"原木色", hex:"#9C6B3F", group:"自然生态" },{ name:"橄榄绿", hex:"#2E5E3F", group:"自然生态" },{ name:"苔藓绿", hex:"#5B6B3A", group:"自然生态" },{ name:"沙岩色", hex:"#D6C3A5", group:"自然生态" },{ name:"米白", hex:"#F2E9DC", group:"自然生态" },{ name:"浅棕", hex:"#C2A578", group:"自然生态" },
+        { name:"朱砂红", hex:"#C40000", group:"国潮" },{ name:"黛青", hex:"#243447", group:"国潮" },{ name:"宣纸白", hex:"#F8F4E8", group:"国潮" },{ name:"琉璃金", hex:"#D4AF37", group:"国潮" },{ name:"松石绿", hex:"#2F6B5A", group:"国潮" },{ name:"墨黑(国潮)", hex:"#1C1C1C", group:"国潮" },
+        { name:"蓝紫渐变", hex:"linear-gradient(135deg,#2b2d8c,#9b4dff)", group:"数字未来" },{ name:"青蓝光", hex:"#00E5FF", group:"数字未来" },{ name:"虚拟粉紫", hex:"#C154F0", group:"数字未来" },{ name:"黑蓝渐变", hex:"linear-gradient(135deg,#0a0f2a,#0055AA)", group:"数字未来" },{ name:"AI霓虹色", hex:"#FF2A7A", group:"数字未来" }
+    ];
+
+    // 全局状态
+    let selections = {
+        primary: "科技展厅", secondary: "默认综合", styleSys: ["未来科技风"],
+        floorSys: ["环氧自流平（工业/科技）"], ceilingSys: ["金属格栅吊顶"], metalSys: ["拉丝不锈钢"], glassSys: ["超白玻璃（展厅标准）"], lightMaterialSys: ["LED灯带"], craftSys: ["无缝拼接"], dimensionSys: ["层高4m–6m商业展厅", "主动线1800–3000mm"],
+        lighting: ["轨道射灯(重点)"], cct: ["6000K 冷白(科技)"], ambience: ["科技感"], walls: ["微水泥"], colors: ["深空蓝", "电光蓝"]
+    };
+
+    function showToast(msg, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-message';
+        toast.textContent = msg;
+        toast.style.background = isError ? '#b91c1c' : '#D4AF37';
+        toast.style.color = isError ? '#fff' : '#0a0c12';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    async function copyToClipboard(text, successMsg = "✓ 复制成功") {
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(successMsg);
+                return true;
+            } catch (err) { console.warn(err); }
+        }
+        try {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            const success = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (success) { showToast(successMsg); return true; }
+            else throw new Error();
+        } catch (err) {
+            showToast("❌ 复制失败，请手动选择文本", true);
+            return false;
+        }
+    }
+
+    function renderButtonGroup(containerId, items, groupKey, multi = true) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        items.forEach(item => {
+            const active = selections[groupKey]?.includes(item) || false;
+            const btn = document.createElement("button");
+            btn.className = `opt-btn ${active ? 'active' : ''}`;
+            btn.textContent = item;
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (multi) {
+                    let arr = selections[groupKey] || [];
+                    if (arr.includes(item)) arr = arr.filter(i => i !== item);
+                    else arr.push(item);
+                    selections[groupKey] = arr;
+                } else {
+                    selections[groupKey] = [item];
+                }
+                renderButtonGroup(containerId, items, groupKey, multi);
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    function renderColorSystem() {
+        const container = document.getElementById("colorPaletteGroup");
+        if (!container) return;
+        container.innerHTML = "";
+        colorPalette.forEach(c => {
+            const active = selections.colors?.includes(c.name) || false;
+            const btn = document.createElement("button");
+            btn.className = `color-btn ${active ? 'active' : ''}`;
+            const swatch = document.createElement("span");
+            swatch.className = "color-swatch";
+            if (c.name.includes("渐变")) swatch.style.background = c.hex;
+            else swatch.style.backgroundColor = c.hex;
+            const textSpan = document.createElement("span");
+            textSpan.textContent = c.name;
+            btn.appendChild(swatch);
+            btn.appendChild(textSpan);
+            btn.addEventListener("click", () => {
+                let arr = selections.colors || [];
+                if (arr.includes(c.name)) arr = arr.filter(i => i !== c.name);
+                else arr.push(c.name);
+                selections.colors = arr;
+                renderColorSystem();
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    function renderPrimary() {
+        const cont = document.getElementById("primaryCatGroup");
+        if (!cont) return;
+        cont.innerHTML = "";
+        primaryKeys.forEach(key => {
+            const btn = document.createElement("button");
+            btn.className = `opt-btn ${selections.primary === key ? 'active' : ''}`;
+            btn.textContent = key;
+            btn.addEventListener("click", () => {
+                selections.primary = key;
+                selections.secondary = "默认综合";
+                renderPrimary();
+                renderSecondary();
+            });
+            cont.appendChild(btn);
+        });
+    }
+    function renderSecondary() {
+        const current = selections.primary;
+        const subs = primaryMap[current] || ["综合展馆"];
+        const container = document.getElementById("secondaryCatGroup");
+        if (!container) return;
+        container.innerHTML = "";
+        const def = document.createElement("button");
+        def.className = `opt-btn ${selections.secondary === "默认综合" ? 'active' : ''}`;
+        def.textContent = "默认综合";
+        def.addEventListener("click", () => { selections.secondary = "默认综合"; renderSecondary(); });
+        container.appendChild(def);
+        subs.forEach(sub => {
+            const btn = document.createElement("button");
+            btn.className = `opt-btn ${selections.secondary === sub ? 'active' : ''}`;
+            btn.textContent = sub;
+            btn.addEventListener("click", () => { selections.secondary = sub; renderSecondary(); });
+            container.appendChild(btn);
+        });
+    }
+
+    function resetSelections() {
+        selections = {
+            primary: "科技展厅", secondary: "默认综合", styleSys: ["未来科技风"],
+            floorSys: ["环氧自流平（工业/科技）"], ceilingSys: ["金属格栅吊顶"], metalSys: ["拉丝不锈钢"], glassSys: ["超白玻璃（展厅标准）"], lightMaterialSys: ["LED灯带"], craftSys: ["无缝拼接"], dimensionSys: ["层高4m–6m商业展厅", "主动线1800–3000mm"],
+            lighting: ["轨道射灯(重点)"], cct: ["6000K 冷白(科技)"], ambience: ["科技感"], walls: ["微水泥"], colors: ["深空蓝", "电光蓝"]
+        };
+        renderPrimary(); renderSecondary();
+        renderButtonGroup("styleSystemGroup", styleSystemList, "styleSys", true);
+        renderButtonGroup("floorSysGroup", floorSys, "floorSys", true);
+        renderButtonGroup("ceilingSysGroup", ceilingSys, "ceilingSys", true);
+        renderButtonGroup("metalSysGroup", metalSys, "metalSys", true);
+        renderButtonGroup("glassSysGroup", glassSys, "glassSys", true);
+        renderButtonGroup("lightMaterialSysGroup", lightMaterialSys, "lightMaterialSys", true);
+        renderButtonGroup("craftSysGroup", craftSys, "craftSys", true);
+        renderButtonGroup("dimensionSysGroup", dimensionSys, "dimensionSys", true);
+        renderButtonGroup("lightingTypeGroup", lightingTypes, "lighting", true);
+        renderButtonGroup("cctGroup", cctOptions, "cct", true);
+        renderButtonGroup("ambienceGroup", ambienceOptions, "ambience", true);
+        renderButtonGroup("wallMaterialGroup", wallMaterials, "walls", true);
+        renderColorSystem();
+        showToast("已重置为默认配置");
+    }
+
+    function generatePrompts(count) {
+        const hallName = document.getElementById("exhibitionName").value.trim() || "未名展厅";
+        const otherReq = document.getElementById("otherReq").value;
+        const primary = selections.primary;
+        const secondary = selections.secondary === "默认综合" ? primary : selections.secondary;
+        const styleStr = selections.styleSys.join("、") || "现代科技";
+        const floorStr = selections.floorSys.join("、") || "环氧自流平";
+        const ceilingStr = selections.ceilingSys.join("、") || "铝方通";
+        const metalStr = selections.metalSys.join("、") || "拉丝不锈钢";
+        const glassStr = selections.glassSys.join("、") || "超白玻璃";
+        const lightMatStr = selections.lightMaterialSys.join("、") || "LED灯带";
+        const craftStr = selections.craftSys.join("、") || "无缝拼接";
+        const dimStr = selections.dimensionSys.join("、") || "层高4.5m";
+        const lightingStr = selections.lighting.join("、") || "轨道射灯";
+        const cctStr = selections.cct.join("、") || "4000K";
+        const ambStr = selections.ambience.join("、") || "科技感";
+        const wallStr = selections.walls.join("、") || "微水泥";
+        const colorStr = selections.colors.join("、") || "深空蓝";
+
+        const conceptsPool = [
+            "星际穿越·数据穹顶", "悬浮光岛·全息沙盘", "时光回廊·历史轴线", "黑金秘境·权力阶梯", "垂直绿谷·生态呼吸",
+            "晶格矩阵·未来实验室", "无界视界·环形沉浸", "机械心脏·工业装置", "霓虹赛博·像素潮流", "禅意东方·格栅茶语",
+            "极简白殿·艺术留白", "量子跃迁·互动光阵", "荣耀丰碑·红色礼赞", "奢品宝盒·珠宝长廊", "像素森林·儿童科创",
+            "非遗工坊·织造匠心", "城市穹顶·沙盘剧场", "超现实艺廊·数字山水", "智舱漫游·新能源纪元", "AI元宇·生成式展场",
+            "太空舱实验室", "光影诗篇·沉浸花海", "未来指挥中心", "国潮戏台·新中式秀场", "芯片晶圆隧道",
+            "碳纤维超跑展厅", "元宇宙镜像空间", "疗愈绿洲·医疗展厅", "防务科技·国防展区", "教育未来·智慧课堂"
+        ];
+        const generated = [];
+        for (let i = 0; i < count; i++) {
+            const concept = conceptsPool[i % conceptsPool.length] + (i < conceptsPool.length ? "" : `·变奏${Math.floor(i/conceptsPool.length)+1}`);
+            let prompt = `【${hallName}】·${primary}/${secondary} · 风格体系:${styleStr} · 设计概念:${concept}\n`;
+            prompt += `▪ 地面系统：${floorStr}\n▪ 顶面系统：${ceilingStr}\n▪ 金属系统：${metalStr}\n▪ 玻璃/透明：${glassStr}\n▪ 发光材质：${lightMatStr}\n`;
+            prompt += `▪ 墙面材质：${wallStr}\n▪ 工艺体系：${craftStr}\n▪ 尺寸尺度：${dimStr}\n▪ 灯光类型：${lightingStr}\n▪ 色温设定：${cctStr}\n`;
+            prompt += `▪ 氛围关键词：${ambStr}\n▪ 主色调：${colorStr}\n${otherReq ? `▪ 定制需求：${otherReq}\n` : ''}`;
+            prompt += `▪ 展陈逻辑：${concept}，重点照明照度高于环境3~5倍，金属收口倒角5mm，所有可见材质展现真实厚度与拼接细节。\n`;
+            prompt += `【正立面铁律】相机完全正对主视觉墙/中轴，绝对零透视畸变，文字logo居中。镜头严格采用前视图(front view/orthographic/full frontal elevation/straight on)，立体层次、材质肌理、灯槽光效毫发毕现，超高清渲染。`;
+            generated.push({ name: `${i+1}. ${concept}`, prompt });
+        }
+        return generated;
+    }
+
+    function renderOutput() {
+        const slider = document.getElementById("groupCountSlider");
+        let count = parseInt(slider.value, 10);
+        if (isNaN(count) || count < 1) count = 20;
+        const designs = generatePrompts(count);
+        const summary = `⚜️ 展厅方案 | ${document.getElementById("exhibitionName").value} | 分类:${selections.primary}/${selections.secondary} | 风格:${selections.styleSys.join(",")} | 生成组数:${count} | 材质/灯光/色温全融合 | 严格正视图输出。`;
+        let html = `<div class="summary-card">${escapeHtml(summary)}</div><div class="prompts-grid" id="promptsGrid">`;
+        designs.forEach(d => {
+            html += `<div class="prompt-card" data-prompt="${escapeHtml(d.prompt)}"><div class="card-header"><span class="design-name">${escapeHtml(d.name)}</span><button class="copy-single">📋 复制本组</button></div><div class="prompt-text">${escapeHtml(d.prompt)}</div></div>`;
+        });
+        html += `</div>`;
+        const container = document.getElementById("dynamicContent");
+        if (container) container.innerHTML = html;
+        attachCopyEvents();
+        showToast(`✅ 已生成 ${count} 组方案`, false);
+    }
+
+    function attachCopyEvents() {
+        document.querySelectorAll('.copy-single').forEach(btn => {
+            btn.removeEventListener('click', handleSingleCopy);
+            btn.addEventListener('click', handleSingleCopy);
+        });
+        async function handleSingleCopy(e) {
+            const card = e.currentTarget.closest('.prompt-card');
+            const textElem = card?.querySelector('.prompt-text');
+            if (textElem) await copyToClipboard(textElem.innerText, "✓ 单组复制成功");
+            else showToast("❌ 未找到复制内容", true);
+        }
+    }
+
+    async function copyAllPrompts() {
+        const allTexts = Array.from(document.querySelectorAll('.prompt-card .prompt-text')).map(el => el.innerText);
+        if (!allTexts.length) { showToast("❌ 没有可复制的内容，请先生成", true); return; }
+        const full = allTexts.join("\n\n--------------------\n\n");
+        await copyToClipboard(full, `✓ 全部 ${allTexts.length} 组复制成功`);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
+    }
+
+    function init() {
+        renderPrimary(); renderSecondary();
+        renderButtonGroup("styleSystemGroup", styleSystemList, "styleSys", true);
+        renderButtonGroup("floorSysGroup", floorSys, "floorSys", true);
+        renderButtonGroup("ceilingSysGroup", ceilingSys, "ceilingSys", true);
+        renderButtonGroup("metalSysGroup", metalSys, "metalSys", true);
+        renderButtonGroup("glassSysGroup", glassSys, "glassSys", true);
+        renderButtonGroup("lightMaterialSysGroup", lightMaterialSys, "lightMaterialSys", true);
+        renderButtonGroup("craftSysGroup", craftSys, "craftSys", true);
+        renderButtonGroup("dimensionSysGroup", dimensionSys, "dimensionSys", true);
+        renderButtonGroup("lightingTypeGroup", lightingTypes, "lighting", true);
+        renderButtonGroup("cctGroup", cctOptions, "cct", true);
+        renderButtonGroup("ambienceGroup", ambienceOptions, "ambience", true);
+        renderButtonGroup("wallMaterialGroup", wallMaterials, "walls", true);
+        renderColorSystem();
+
+        const slider = document.getElementById("groupCountSlider");
+        const spanVal = document.getElementById("groupCountValue");
+        slider.addEventListener("input", () => { spanVal.innerText = slider.value; });
+        document.getElementById("generateBtn").addEventListener("click", renderOutput);
+        document.getElementById("copyAllBtn").addEventListener("click", copyAllPrompts);
+        document.getElementById("resetSelectionBtn").addEventListener("click", resetSelections);
+        renderOutput();
+    }
+    init();
+</script>
+</body>
+</html>
