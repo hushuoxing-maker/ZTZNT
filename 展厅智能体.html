@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>展厅全维设计大师 | 完整20区域·独立复制 | 空间连续性锁定</title>
+    <title>展厅全维设计大师 · 卡片式结构 | 独立复制 · 空间连续性锁定</title>
     <style>
         * {
             margin: 0;
@@ -17,9 +17,11 @@
             padding: 1.2rem;
         }
         .master-container {
-            max-width: 1800px;
+            max-width: 960px;
             margin: 0 auto;
         }
+
+        /* 头部 */
         .hero-banner {
             background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(20, 24, 45, 0.9)), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBmaWxsPSIjMjIyYTM1IiBmaWxsLW9wYWNpdHk9IjAuMjAiIGQ9Ik0wIDBoNDB2NDBIMHoiLz48cGF0aCBzdHJva2U9IiM0NDU1NjUiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTUgNWwzMCAzME0zNSA1TDUgMzUiLz48L3N2Zz4=');
             background-repeat: repeat;
@@ -42,6 +44,8 @@
             border-left: 3px solid #D4AF37;
             padding-left: 1rem;
         }
+
+        /* 控制面板 */
         .top-input-card {
             background: rgba(14, 18, 27, 0.88);
             backdrop-filter: blur(8px);
@@ -103,6 +107,7 @@
             background: #D4AF37;
             color: #0a0c12;
         }
+
         .section-card {
             background: rgba(14, 18, 27, 0.88);
             backdrop-filter: blur(8px);
@@ -203,6 +208,7 @@
             flex: 1;
             min-width: 260px;
         }
+
         .zone-preview-card {
             background: rgba(20, 28, 40, 0.6);
             border-radius: 1rem;
@@ -237,6 +243,7 @@
             color: #D4AF37;
             cursor: pointer;
         }
+
         .dna-card {
             background: linear-gradient(135deg, #11161f, #0c0f18);
             border: 1px solid #D4AF37;
@@ -252,6 +259,7 @@
             max-height: 120px;
             overflow-y: auto;
         }
+
         .generate-bar {
             display: flex;
             gap: 1rem;
@@ -292,6 +300,12 @@
             cursor: pointer;
             transition: 0.2s;
         }
+        .generate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== 核心输出区域：卡片式结构 ===== */
         .output-area {
             background: #0b0f17;
             border-radius: 1.5rem;
@@ -323,45 +337,69 @@
             border-radius: 1rem;
             font-size: 0.8rem;
         }
+
+        /* 卡片列表容器 - 竖向排列 */
         .prompts-grid {
             padding: 1rem;
             display: flex;
             flex-direction: column;
             gap: 1.2rem;
-            max-height: 750px;
-            overflow-y: auto;
         }
+
+        /* 每张独立卡片 - 宽度固定，上下排列 */
         .prompt-card {
             background: #11161f;
-            border-radius: 1rem;
-            border: 1px solid #252c38;
+            border-radius: 1.2rem;
+            border: 1px solid #2a3142;
             overflow: hidden;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
         }
+
+        /* 卡片头部：编号+名称在左，复制按钮在右上 */
         .card-header {
             background: #181f2b;
-            padding: 0.5rem 1rem;
+            padding: 0.7rem 1.2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: 1rem 1rem 0 0;
             flex-wrap: wrap;
             gap: 0.5rem;
+            border-bottom: 1px solid #2a3142;
         }
-        .design-name {
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .card-number {
+            background: #D4AF37;
+            color: #0a0c12;
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.6rem;
+            border-radius: 1rem;
+        }
+        .card-name {
             font-weight: 600;
             color: #E4C580;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
         }
+
+        /* 复制按钮 - 卡片右上角 */
         .copy-single {
             background: #D4AF37;
             border: none;
-            padding: 0.25rem 1rem;
+            padding: 0.3rem 1rem;
             border-radius: 1.5rem;
             color: #0a0c12;
             font-weight: 600;
             font-size: 0.7rem;
             cursor: pointer;
             transition: 0.15s;
+            flex-shrink: 0;
         }
         .copy-single:hover {
             background: #F3E5AB;
@@ -371,17 +409,44 @@
             background: #43A047;
             color: #fff;
         }
+
+        /* 卡片内容区：设计说明 + 提示词 */
+        .card-body {
+            padding: 0.7rem 1.2rem 0.9rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .design-desc {
+            font-size: 0.75rem;
+            color: #b0bedd;
+            line-height: 1.5;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0.6rem;
+            border-left: 2px solid #D4AF37;
+        }
+        .design-desc strong {
+            color: #D4AF37;
+        }
+
+        /* 提示词区域 - 自动换行，不横向滚动 */
         .prompt-text {
-            padding: 0.7rem 1rem;
             font-family: 'Courier New', monospace;
             font-size: 0.72rem;
-            line-height: 1.5;
+            line-height: 1.6;
             color: #cfdef5;
             white-space: pre-wrap;
             word-break: break-word;
-            background: #0c101a;
-            border-radius: 0 0 1rem 1rem;
+            overflow-wrap: break-word;
+            background: #0a0e16;
+            padding: 0.8rem 1rem;
+            border-radius: 0.6rem;
+            border: 1px solid #1e2538;
+            max-width: 100%;
+            width: 100%;
         }
+
         .toast-message {
             position: fixed;
             bottom: 20px;
@@ -403,10 +468,17 @@
             margin-top: 1rem;
             color: #6a758f;
         }
-        @media (max-width: 800px) {
-            .opt-btn,
-            .zone-btn {
-                font-size: 0.65rem;
+
+        @media (max-width: 640px) {
+            .card-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .copy-single {
+                align-self: flex-end;
+            }
+            .hero-banner h1 {
+                font-size: 1.4rem;
             }
         }
     </style>
@@ -414,11 +486,11 @@
 <body>
     <div class="master-container">
         <div class="hero-banner">
-            <h1>🏛️ 展厅全维设计大师 | 完整20区域 · 独立复制</h1>
-            <div class="sub">同一展厅·20个独立区域·每条独立复制 | 空间连续性锁定 | 正立面引擎</div>
+            <h1>🏛️ 展厅全维设计大师 | 卡片式结构 · 独立复制</h1>
+            <div class="sub">每个空间独立卡片 · 竖向排列 · 提示词自动换行 · 复制按钮独立</div>
         </div>
 
-        <!-- 展厅名称 + AI适配按钮 + 其他需求 -->
+        <!-- 控制面板（保留所有原有功能） -->
         <div class="top-input-card">
             <div class="input-group">
                 <label>🏷️ 展厅名称 / 主题</label>
@@ -429,98 +501,92 @@
                 <button class="ai-btn" id="aiAdaptBtn">✨ AI智能适配</button>
             </div>
             <div class="input-group">
-                <label>➕ 其他需求 / 材质定制（可选）</label>
-                <input type="text" id="otherReq" placeholder="例：超白玻璃、镜面不锈钢、全息投影">
+                <label>➕ 其他需求 / 材质定制</label>
+                <input type="text" id="otherReq" placeholder="例：超白玻璃、镜面不锈钢">
             </div>
         </div>
 
-        <!-- 展厅分类 + 风格系统 -->
+        <!-- 分类与风格 -->
         <div class="section-card">
-            <div class="section-title">📂 展厅设计总分类（母类+二级）</div>
+            <div class="section-title">📂 展厅设计总分类</div>
             <div class="btn-group-flex" id="primaryCatGroup"></div>
             <div class="btn-group-flex" id="secondaryCatGroup"></div>
-            <div class="section-title" style="margin-top: 8px;">🎨 风格系统（Style System）</div>
+            <div class="section-title" style="margin-top:8px;">🎨 风格系统</div>
             <div class="btn-group-flex" id="styleSystemGroup"></div>
         </div>
 
-        <!-- 系统数据库区域（完整9大系统） -->
+        <!-- 系统数据库 -->
         <div class="three-grid">
             <div class="col">
-                <div class="section-card"><div class="section-title">🪨 地面系统数据库</div><div class="btn-group-flex" id="floorSysGroup"></div></div>
-                <div class="section-card"><div class="section-title">☁️ 顶面系统数据库</div><div class="btn-group-flex" id="ceilingSysGroup"></div></div>
-                <div class="section-card"><div class="section-title">⚙️ 金属系统数据库</div><div class="btn-group-flex" id="metalSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">🪨 地面系统</div><div class="btn-group-flex" id="floorSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">☁️ 顶面系统</div><div class="btn-group-flex" id="ceilingSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">⚙️ 金属系统</div><div class="btn-group-flex" id="metalSysGroup"></div></div>
             </div>
             <div class="col">
-                <div class="section-card"><div class="section-title">🔮 玻璃/透明系统</div><div class="btn-group-flex" id="glassSysGroup"></div></div>
-                <div class="section-card"><div class="section-title">💡 发光材质系统</div><div class="btn-group-flex" id="lightMaterialSysGroup"></div></div>
-                <div class="section-card"><div class="section-title">🛠️ 展厅工艺系统</div><div class="btn-group-flex" id="craftSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">🔮 玻璃/透明</div><div class="btn-group-flex" id="glassSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">💡 发光材质</div><div class="btn-group-flex" id="lightMaterialSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">🛠️ 工艺系统</div><div class="btn-group-flex" id="craftSysGroup"></div></div>
             </div>
             <div class="col">
-                <div class="section-card"><div class="section-title">📐 展厅尺寸系统</div><div class="btn-group-flex" id="dimensionSysGroup"></div></div>
-                <div class="section-card"><div class="section-title">💡 灯光类型系统</div><div class="btn-group-flex" id="lightingTypeGroup"></div></div>
+                <div class="section-card"><div class="section-title">📐 尺寸系统</div><div class="btn-group-flex" id="dimensionSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">💡 灯光类型</div><div class="btn-group-flex" id="lightingTypeGroup"></div></div>
                 <div class="section-card"><div class="section-title">🌡️ 色温体系</div><div class="btn-group-flex" id="cctGroup"></div></div>
             </div>
         </div>
         <div class="two-columns">
             <div class="col">
-                <div class="section-card"><div class="section-title">✨ 展厅氛围系统</div><div class="btn-group-flex" id="ambienceGroup"></div></div>
-                <div class="section-card">
-                    <div class="section-title">🧱 墙面材质系统（完整库）</div>
-                    <div class="btn-group-flex" id="wallMaterialGroup" style="max-height: 250px; overflow-y: auto; border: 1px solid #2a2f3c; border-radius: 1rem; padding: 0.5rem;"></div>
-                </div>
+                <div class="section-card"><div class="section-title">✨ 氛围系统</div><div class="btn-group-flex" id="ambienceGroup"></div></div>
+                <div class="section-card"><div class="section-title">🧱 墙面材质</div><div class="btn-group-flex" id="wallMaterialGroup" style="max-height:250px;overflow-y:auto;border:1px solid #2a2f3c;border-radius:1rem;padding:0.5rem;"></div></div>
             </div>
             <div class="col">
-                <div class="section-card">
-                    <div class="section-title">🎨 颜色系统 · 色块+文字（多选）</div>
-                    <div id="colorPaletteGroup" style="max-height: 380px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: start; padding: 0.2rem;"></div>
-                </div>
+                <div class="section-card"><div class="section-title">🎨 颜色系统</div><div id="colorPaletteGroup" style="max-height:380px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;padding:0.2rem;"></div></div>
             </div>
         </div>
 
-        <!-- Space DNA 显示卡片 -->
+        <!-- DNA -->
         <div class="dna-card">
-            <div class="section-title" style="margin-bottom: 0.2rem;">🧬 Space DNA（统一空间档案）— 生成后锁定</div>
-            <div class="dna-content" id="dnaContent">⚜️ 点击「生成展厅DNA并输出效果图」按钮，系统将自动创建整体规划并锁定空间连续性。</div>
+            <div class="section-title" style="margin-bottom:0.2rem;">🧬 Space DNA（统一空间档案）</div>
+            <div class="dna-content" id="dnaContent">⚜️ 点击生成按钮锁定DNA。</div>
         </div>
 
-        <!-- 区域规划预览卡片（20个完整区域） -->
+        <!-- 区域选择 -->
         <div class="zone-preview-card">
             <div class="zone-title">
-                🗺️ 完整20区域（每个区域独立生成提示词+独立复制按钮）
+                🗺️ 空间区域选择（每个区域独立卡片）
                 <div>
                     <button class="select-all-btn" id="selectAllZonesBtn">全选</button>
-                    <button class="select-all-btn" id="deselectAllZonesBtn" style="margin-left: 0.5rem;">清空</button>
+                    <button class="select-all-btn" id="deselectAllZonesBtn">清空</button>
                 </div>
             </div>
             <div class="zone-list" id="zoneListContainer"></div>
-            <div style="font-size:0.65rem; color:#8f9bb3; margin-top: 0.3rem;">💡 共20个标准区域：入口形象区、前厅接待区、序厅、企业介绍区、发展历程区、产品展示区、技术展示区、场景体验区、互动体验区、案例展示区、荣誉资质区、文化展示区、洽谈区、会议区、直播区、打卡区、导视区、储物区、办公区、配套后勤区。每个区域独立生成提示词，独立复制。</div>
         </div>
 
-        <!-- 生成数量控制 + 生成按钮 + 重置DNA按钮 -->
+        <!-- 生成 -->
         <div class="generate-bar">
             <div class="group-slider">
-                <label>📊 生成区域效果图组数 (1~50): <span id="groupCountValue">20</span></label>
-                <input type="range" id="groupCountSlider" min="1" max="50" value="20" step="1">
+                <label>📊 生成区域数: <span id="groupCountValue">12</span></label>
+                <input type="range" id="groupCountSlider" min="1" max="50" value="12" step="1">
             </div>
-            <button class="generate-btn" id="generateBtn">✦ 生成展厅DNA + 多区域效果图 ✦</button>
-            <button class="generate-btn" id="resetDnaBtn" style="background: #2a2f3c; color:#D4AF37;">↺ 重置DNA & 重新规划</button>
+            <button class="generate-btn" id="generateBtn">✦ 生成展厅DNA + 卡片 ✦</button>
+            <button class="generate-btn" id="resetDnaBtn" style="background:#2a2f3c;color:#D4AF37;">↺ 重置</button>
         </div>
 
+        <!-- 输出：卡片式结构 -->
         <div class="output-area">
             <div class="output-header">
-                <h3 style="font-size:0.9rem;">📐 同一展厅 · 各区域正立面 (每条独立复制)</h3>
+                <h3 style="font-size:0.9rem;">📐 空间卡片 · 竖向排列</h3>
                 <button class="copy-all-btn" id="copyAllBtn">📋 复制全部提示词</button>
             </div>
             <div id="dynamicContent">
-                <div class="summary-card">⚜️ 点击上方按钮，系统将先锁定整体展厅DNA，再根据勾选区域生成效果图，每个区域独立展示并带复制按钮。</div>
-                <div class="prompts-grid" style="text-align:center; padding:2rem;">✨ 配置完成点击生成 ✨</div>
+                <div class="summary-card">⚜️ 点击生成，每个空间独立卡片，提示词自动换行。</div>
+                <div class="prompts-grid" style="text-align:center;padding:2rem;color:#6a758f;">✨ 配置完成点击生成 ✨</div>
             </div>
         </div>
-        <footer>正视图强制关键词：front view · orthographic · full frontal elevation · straight on · 空间连续性锁定：同一DNA，区域专一，每条提示词独立复制。</footer>
+        <footer>每个空间独立卡片 · 复制按钮只复制当前提示词 · 提示词自动换行 · 竖向排列</footer>
     </div>
 
     <script>
-        // ======================= 完整数据定义 ========================
+        // ======================= 完整数据 ========================
         const primaryMap = {
             "企业展厅": ["企业文化馆", "品牌馆", "荣誉馆"],
             "科技展厅": ["AI展厅", "机器人展厅", "芯片科技馆", "未来科技馆"],
@@ -557,60 +623,39 @@
 
         const wallMaterials = ["乳胶漆", "哑光乳胶漆", "丝绒乳胶漆", "抗污乳胶漆", "防霉乳胶漆", "净味乳胶漆", "艺术漆", "微水泥", "雅晶石", "威尼斯灰泥", "肌理漆", "洞石漆", "金属艺术漆", "砂岩漆", "稻草漆", "夯土漆", "贝壳粉艺术漆", "马来漆", "仿石漆", "仿清水混凝土漆", "硅藻泥", "矿物涂料", "水泥漆", "石灰基涂料", "浮雕漆", "裂纹漆", "珠光漆", "金属颗粒漆", "木饰面", "天然木皮", "科技木皮", "胡桃木饰面", "白橡木饰面", "柚木饰面", "樱桃木饰面", "黑檀木饰面", "烟熏木饰面", "碳化木饰面", "开放漆木饰面", "封闭漆木饰面", "高光木饰面", "木格栅", "竖向木格栅", "横向木格栅", "弧形木格栅", "参数化木格栅", "穿孔木饰面", "吸音木板", "生态木", "竹木纤维板", "KD板", "木纹铝板", "木纹金属板", "不锈钢板", "拉丝不锈钢", "镜面不锈钢", "黑钛不锈钢", "香槟金不锈钢", "古铜不锈钢", "玫瑰金不锈钢", "水波纹不锈钢", "蚀刻不锈钢", "镂空不锈钢", "蜂窝不锈钢", "铝单板", "冲孔铝板", "穿孔铝板", "铝蜂窝板", "波纹铝板", "氧化铝板", "氟碳铝板", "烤漆金属板", "镀锌钢板", "铁艺板", "铜板", "黄铜板", "红铜板", "钛金板", "参数化金属墙", "金属网墙", "金属折板墙", "金属波浪墙", "石材墙", "天然大理石", "爵士白", "鱼肚白", "雪花白", "黑白根", "奢石", "洞石", "砂岩", "花岗岩", "火烧石", "水磨石", "岩板", "人造石", "石英石", "亚克力石材", "玉石板", "透光石", "文化石", "蘑菇石", "粗矿石墙", "超白玻璃", "钢化玻璃", "夹胶玻璃", "灰玻", "茶玻", "长虹玻璃", "磨砂玻璃", "彩釉玻璃", "水纹玻璃", "夹丝玻璃", "压花玻璃", "渐变玻璃", "调光玻璃", "LED玻璃", "透明显示玻璃", "互动触控玻璃", "亚克力板", "透明亚克力", "磨砂亚克力", "发光亚克力", "导光亚克力", "PC耐力板", "树脂板", "光学树脂板", "软膜灯箱", "UV灯膜", "柔光灯膜", "透光膜", "发光灯箱墙", "LED拼接墙", "小间距LED墙", "裸眼3D墙", "数字媒体墙", "投影互动墙", "全息投影墙", "全息纱幕墙", "光影艺术墙", "感应互动墙", "霓虹灯墙", "灯带发光墙", "线性灯发光墙", "像素灯墙", "动态RGB灯光墙", "皮革硬包", "PU硬包", "超纤皮硬包", "布艺软包", "吸音软包", "聚酯纤维吸音板", "穿孔吸音板", "陶铝吸音板", "木丝吸音板", "玻镁吸音板", "海藻泥吸音墙", "绿植墙", "苔藓植物墙", "仿真植物墙", "水景墙", "流水艺术墙", "参数化艺术墙", "曲面艺术墙", "雕刻艺术墙", "浮雕墙", "CNC雕刻墙", "激光雕刻墙", "3D打印艺术墙", "装置艺术墙", "机械动态墙", "AI数字纹理墙", "模块化展示墙", "磁吸展示墙", "快装展墙", "喷绘墙", "UV高清喷绘墙", "写真墙", "灯布墙", "卡布灯箱墙", "磁吸画面墙", "企业文化墙", "LOGO形象墙", "时间轴文化墙", "荣誉墙", "发光字墙", "党建文化墙", "国潮艺术墙", "新中式山水墙", "赛博朋克发光墙", "未来科技数据墙", "宇宙星空墙", "沉浸式数字艺术墙"];
 
-        // ---------- 完整颜色系统（按色系分组）----------
+        // 颜色系统
         const colorGroups = [
             { group: "红色系", colors: ["中国红", "大红", "正红", "朱红", "绯红", "深红", "酒红", "枣红", "玫红", "洋红", "玫瑰红", "珊瑚红", "砖红", "番茄红", "暗红", "血红", "胭脂红", "樱桃红", "豆沙红", "勃艮第红"] },
-            { group: "橙色系", colors: ["橙色", "亮橙", "橘橙", "蜜橙", "橙红", "橘红", "南瓜橙", "焦糖橙", "琥珀橙", "金橙", "暖橙", "杏橙", "柿子橙", "落日橙", "珊瑚橙", "浅橙"] },
-            { group: "黄色系", colors: ["明黄", "亮黄", "柠檬黄", "金黄", "鹅黄", "奶黄", "香槟黄", "土黄", "麦黄", "姜黄", "向日葵黄", "蜜蜡黄", "暖黄", "杏黄", "米黄", "芥末黄", "蛋黄", "鹅蛋黄"] },
-            { group: "绿色系", colors: ["草绿", "嫩绿", "浅绿", "翠绿", "翡翠绿", "祖母绿", "墨绿", "深绿", "橄榄绿", "军绿", "苔藓绿", "森林绿", "松石绿", "薄荷绿", "青绿", "湖绿", "孔雀绿", "竹青色", "牛油果绿", "抹茶绿", "鼠尾草绿"] },
             { group: "蓝色系", colors: ["天蓝", "浅蓝", "湖蓝", "蔚蓝", "海蓝", "宝蓝", "深蓝", "藏蓝", "靛蓝", "孔雀蓝", "冰川蓝", "雾霾蓝", "钴蓝", "电光蓝", "皇家蓝", "普鲁士蓝", "土耳其蓝", "赛博蓝", "科技蓝"] },
-            { group: "紫色系", colors: ["浅紫", "薰衣草紫", "丁香紫", "葡萄紫", "深紫", "皇家紫", "堇紫", "蓝紫", "紫罗兰", "梦幻紫", "香芋紫", "烟紫", "灰紫", "魅影紫", "宝石紫"] },
-            { group: "粉色系", colors: ["浅粉", "樱花粉", "蜜桃粉", "玫瑰粉", "豆沙粉", "藕粉", "珊瑚粉", "裸粉", "少女粉", "莫兰迪粉", "烟粉", "奶油粉", "胭脂粉"] },
-            { group: "棕色系", colors: ["浅棕", "棕色", "深棕", "咖啡色", "可可色", "焦糖色", "巧克力色", "胡桃木色", "栗色", "原木色", "红棕色", "黄棕色", "深咖色", "摩卡色"] },
+            { group: "绿色系", colors: ["草绿", "嫩绿", "浅绿", "翠绿", "翡翠绿", "祖母绿", "墨绿", "深绿", "橄榄绿", "军绿", "苔藓绿", "森林绿", "松石绿", "薄荷绿", "青绿", "湖绿", "孔雀绿", "竹青色", "牛油果绿", "抹茶绿"] },
             { group: "灰色系", colors: ["浅灰", "中灰", "深灰", "暖灰", "冷灰", "水泥灰", "银灰", "烟灰", "石墨灰", "炭灰", "太空灰", "高级灰", "莫兰迪灰", "金属灰", "工业灰"] },
-            { group: "白色系", colors: ["纯白", "暖白", "奶白", "象牙白", "米白", "珍珠白", "玉石白", "雪白", "乳白", "云白", "亚麻白", "米杏白"] },
-            { group: "黑色系", colors: ["纯黑", "雅黑", "炭黑", "墨黑", "钢琴黑", "曜石黑", "煤黑", "磨砂黑", "高级黑", "深空黑"] },
             { group: "金属色系", colors: ["香槟金", "玫瑰金", "黄金色", "古铜金", "黄铜色", "钛金色", "铂金色", "银色", "亮银", "哑银", "不锈钢银", "铬银", "枪灰银", "拉丝金", "拉丝银"] },
             { group: "木色系", colors: ["浅木色", "原木色", "橡木色", "胡桃木色", "柚木色", "樱桃木色", "白蜡木色", "深木色", "古典木色", "碳化木色"] },
-            { group: "自然色系", colors: ["沙色", "沙滩色", "岩石色", "泥土色", "陶土色", "石灰色", "岩灰色", "天空色", "海洋色", "森林色", "草原色", "冰川色"] },
-            { group: "莫兰迪色系", colors: ["莫兰迪粉", "莫兰迪蓝", "莫兰迪绿", "莫兰迪灰", "莫兰迪黄", "莫兰迪紫", "莫兰迪棕", "莫兰迪米色"] },
-            { group: "马卡龙色系", colors: ["马卡龙粉", "马卡龙蓝", "马卡龙绿", "马卡龙黄", "马卡龙紫", "马卡龙橙", "马卡龙奶白"] },
             { group: "国潮色系", colors: ["中国红", "故宫红", "宫墙红", "琉璃黄", "青花蓝", "黛青色", "竹青色", "石青色", "天青色", "胭脂红", "朱砂红", "鎏金色"] },
             { group: "科技色系", colors: ["科技蓝", "未来银", "赛博蓝", "霓虹紫", "电子蓝", "量子蓝", "激光蓝", "数字青", "电光紫", "全息银", "机械灰"] },
-            { group: "商务色系", colors: ["藏蓝", "深蓝", "深灰", "炭灰", "高级灰", "银灰", "雅黑", "香槟金", "深咖色"] },
-            { group: "医疗色系", colors: ["纯白", "浅蓝", "湖蓝", "薄荷绿", "天青色", "浅灰色"] },
-            { group: "教育色系", colors: ["书卷蓝", "知识蓝", "校园绿", "米白色", "暖黄色", "木色"] },
-            { group: "餐饮色系", colors: ["中国红", "暖黄", "橙色", "番茄红", "焦糖色", "木色", "奶油白"] },
-            { group: "高端奢华色系", colors: ["黑金", "白金", "香槟金", "玫瑰金", "深蓝金", "酒红金", "曜石黑", "皇家紫"] },
-            { group: "工业风色系", colors: ["水泥灰", "工业灰", "炭灰", "铁锈红", "枪灰色", "金属银", "深黑色"] },
-            { group: "新中式色系", colors: ["中国红", "檀木色", "胡桃木色", "竹青色", "黛青色", "米白色", "宣纸白", "古铜色"] }
+            { group: "高端奢华色系", colors: ["黑金", "白金", "香槟金", "玫瑰金", "深蓝金", "酒红金", "曜石黑", "皇家紫"] }
         ];
 
-        // ---------- 固定20个标准区域（完全按用户要求）----------
+        // 标准空间区域（按项目动线排列）
         const STANDARD_ZONES = [
             "入口形象区",
             "前厅接待区",
             "序厅",
-            "企业介绍区",
-            "发展历程区",
+            "品牌展示区",
             "产品展示区",
             "技术展示区",
-            "场景体验区",
             "互动体验区",
             "案例展示区",
             "荣誉资质区",
-            "文化展示区",
             "洽谈区",
             "会议区",
-            "直播区",
-            "打卡区",
-            "导视区",
-            "储物区",
-            "办公区",
-            "配套后勤区"
+            "休息区",
+            "收银/服务区",
+            "通道区",
+            "灯光材质区"
         ];
 
-        // 全局变量
+        // 全局状态
         let currentDNA = null;
         let lockedZoneList = [];
         let selectedZones = new Set();
@@ -658,6 +703,7 @@
                 ta.value = text;
                 ta.style.position = 'fixed';
                 ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
                 document.body.appendChild(ta);
                 ta.select();
                 const ok = document.execCommand('copy');
@@ -814,10 +860,7 @@
             updateZoneList();
         }
 
-        // 使用固定20个区域
-        function getStandardZones() {
-            return STANDARD_ZONES;
-        }
+        function getStandardZones() { return STANDARD_ZONES; }
 
         function updateZoneList() {
             let zones = (currentDNA && lockedZoneList.length > 0) ? lockedZoneList : getStandardZones();
@@ -839,6 +882,9 @@
                 zones.forEach(z => selectedZones.add(z));
                 updateZoneList();
             }
+            // 更新滑块值
+            document.getElementById("groupCountValue").textContent = selectedZones.size;
+            document.getElementById("groupCountSlider").value = selectedZones.size;
         }
 
         function selectAllZones() {
@@ -852,7 +898,7 @@
             updateZoneList();
         }
 
-        // ======================= AI智能适配 ========================
+        // AI适配
         function aiAdapt() {
             const name = document.getElementById("exhibitionName").value.trim().toLowerCase();
             let suggestedPrimary = "科技展厅",
@@ -911,10 +957,10 @@
             lockedZoneList = [];
             selectedZones.clear();
             updateZoneList();
-            showToast(`AI适配完成：建议分类为“${suggestedPrimary}”，风格“${suggestedStyle[0]}”，主色 ${suggestedColors.join(",")}`, false);
+            showToast(`AI适配完成：${suggestedPrimary} · ${suggestedStyle[0]} · ${suggestedColors.join(",")}`, false);
         }
 
-        // ======================= DNA构建与生成 ========================
+        // DNA构建
         function buildSpaceDNA() {
             const hallName = document.getElementById("exhibitionName").value.trim() || "未名展厅";
             const otherReq = document.getElementById("otherReq").value;
@@ -933,58 +979,61 @@
                 ambStr = selections.ambience.join("、"),
                 wallStr = selections.walls.join("、"),
                 colorStr = Array.from(selectedColors).join("、");
-            return { hallName, otherReq, primary, secondary, styleStr, floorStr, ceilingStr, metalStr, glassStr, lightMatStr, craftStr, dimStr, lightingStr, cctStr, ambStr, wallStr, colorStr };
+            return { hallName, otherReq, primary, secondary, styleStr, floorStr, ceilingStr, metalStr, glassStr, lightMatStr,
+                craftStr, dimStr, lightingStr, cctStr, ambStr, wallStr, colorStr };
         }
 
         function formatDNA(dna) {
             return `🏛️ 名称：${dna.hallName}\n📂 分类：${dna.primary}/${dna.secondary}\n🎨 风格：${dna.styleStr}\n📐 尺寸：${dna.dimStr}\n🪨 地面：${dna.floorStr}\n☁️ 顶面：${dna.ceilingStr}\n⚙️ 金属：${dna.metalStr}\n🔮 玻璃：${dna.glassStr}\n💡 发光：${dna.lightMatStr}\n🧱 墙面：${dna.wallStr}\n🛠️ 工艺：${dna.craftStr}\n💡 灯光：${dna.lightingStr}\n🌡️ 色温：${dna.cctStr}\n✨ 氛围：${dna.ambStr}\n🎨 色调：${dna.colorStr}${dna.otherReq ? `\n➕ 定制：${dna.otherReq}` : ''}`;
         }
 
-        // 生成每个区域的独立提示词
-        function generateZonePrompt(dna, zone) {
-            const spaceDesc = `展厅总面积约${dna.dimStr.split('，')[0] || '中型'}，层高${dna.dimStr.match(/层高[\d\.]+m–[\d\.]+m/)?.[0] || '4.5m'}，动线采用环形+岛屿式结合，整体空间结构统一。`;
+        // 生成单个区域提示词
+        function generateZonePrompt(dna, zone, index) {
+            const spaceDesc =
+                `展厅总面积约${dna.dimStr.split('，')[0] || '中型'}，层高${dna.dimStr.match(/层高[\d\.]+m–[\d\.]+m/)?.[0] || '4.5m'}，动线采用环形+岛屿式结合。`;
 
-            // 区域专属内容约束（确保画面纯净）
             let contentConstraint = "";
-            const zoneKeyword = zone;
-            if (zoneKeyword.includes("入口形象") || zoneKeyword.includes("前厅接待") || zoneKeyword.includes("序厅")) {
+            const z = zone;
+            if (z.includes("入口") || z.includes("前厅") || z.includes("序厅")) {
                 contentConstraint = "画面中只能出现入口形象墙、接待台、总导视牌、大厅艺术装置，禁止出现产品展柜、洽谈桌椅或具体展品。";
-            } else if (zoneKeyword.includes("企业介绍") || zoneKeyword.includes("发展历程") || zoneKeyword.includes("文化展示")) {
-                contentConstraint = "画面中只能出现企业文化墙、时间轴展板、历史照片、文化标语，禁止出现产品实物、互动装置或洽谈区家具。";
-            } else if (zoneKeyword.includes("产品展示")) {
+            } else if (z.includes("品牌") || z.includes("文化")) {
+                contentConstraint = "画面中只能出现品牌LOGO墙、企业愿景、文化理念展板，禁止出现产品实物、互动装置或洽谈区家具。";
+            } else if (z.includes("产品")) {
                 contentConstraint = "画面中只能出现产品陈列展柜、实物模型、产品说明牌，禁止出现品牌形象墙、洽谈区家具或互动装置。";
-            } else if (zoneKeyword.includes("技术展示") || zoneKeyword.includes("场景体验")) {
-                contentConstraint = "画面中只能出现技术原理演示、剖切模型、场景模拟装置，禁止出现传统展柜、荣誉奖杯或洽谈区。";
-            } else if (zoneKeyword.includes("互动体验")) {
+            } else if (z.includes("技术") || z.includes("灯光材质")) {
+                contentConstraint = "画面中只能出现技术原理演示、材料样板墙、灯光装置，禁止出现传统展柜、荣誉奖杯或洽谈区。";
+            } else if (z.includes("互动") || z.includes("体验")) {
                 contentConstraint = "画面中只能出现触摸屏、VR设备、体感装置、互动投影，禁止出现传统展柜或企业文化墙。";
-            } else if (zoneKeyword.includes("案例展示") || zoneKeyword.includes("荣誉资质")) {
+            } else if (z.includes("案例") || z.includes("荣誉")) {
                 contentConstraint = "画面中只能出现案例墙、项目照片、奖杯证书、资质认证墙，禁止出现产品陈列或互动装置。";
-            } else if (zoneKeyword.includes("洽谈") || zoneKeyword.includes("会议")) {
-                contentConstraint = "画面中只能出现商务洽谈桌椅、会议台、茶水吧台、私密隔断，禁止出现产品展台、荣誉奖杯或数字屏幕。";
-            } else if (zoneKeyword.includes("直播") || zoneKeyword.includes("打卡")) {
-                contentConstraint = "画面中只能出现直播设备、打卡背景墙、灯光装置、社交互动元素，禁止出现其他功能区域的展陈内容。";
-            } else if (zoneKeyword.includes("导视") || zoneKeyword.includes("储物") || zoneKeyword.includes("办公") || zoneKeyword.includes("配套后勤")) {
-                contentConstraint = `画面中只能出现${zoneKeyword}相关设施（导视牌、储物柜、办公桌椅、后勤设备等），禁止出现任何展厅展陈内容。`;
+            } else if (z.includes("洽谈") || z.includes("会议") || z.includes("休息")) {
+                contentConstraint = "画面中只能出现商务洽谈桌椅、会议台、休息沙发、茶水吧台，禁止出现产品展台、荣誉奖杯或数字屏幕。";
+            } else if (z.includes("收银") || z.includes("服务") || z.includes("通道")) {
+                contentConstraint = `画面中只能出现${z}相关设施（收银台、服务台、通道导视等），禁止出现任何展厅展陈内容。`;
             } else {
-                contentConstraint = `画面中只能出现与“${zoneKeyword}”功能匹配的展陈元素，严格禁止出现其他功能区域（如产品展示区、洽谈区、品牌形象区）的任何元素。`;
+                contentConstraint = `画面中只能出现与“${z}”功能匹配的展陈元素，严格禁止出现其他功能区域的任何元素。`;
             }
 
-            let prompt = `【同一展厅项目 · 空间连续性锁定】\n`;
-            prompt += `展厅项目名称：${dna.hallName}。整体规划：${dna.primary}/${dna.secondary} · ${dna.styleStr}风格。${spaceDesc}\n`;
-            prompt += `【固定DNA参数】地面：${dna.floorStr}；顶面：${dna.ceilingStr}；金属系统：${dna.metalStr}；玻璃/透明：${dna.glassStr}；发光材质：${dna.lightMatStr}；墙面材质：${dna.wallStr}；工艺：${dna.craftStr}；灯光类型：${dna.lightingStr}；色温：${dna.cctStr}；氛围：${dna.ambStr}；主色调：${dna.colorStr}。${dna.otherReq ? `定制需求：${dna.otherReq}` : ''}\n`;
+            let prompt =
+                `【同一展厅项目 · 空间连续性锁定】\n展厅项目名称：${dna.hallName}。整体规划：${dna.primary}/${dna.secondary} · ${dna.styleStr}风格。${spaceDesc}\n`;
+            prompt +=
+                `【固定DNA参数】地面：${dna.floorStr}；顶面：${dna.ceilingStr}；金属系统：${dna.metalStr}；玻璃/透明：${dna.glassStr}；发光材质：${dna.lightMatStr}；墙面材质：${dna.wallStr}；工艺：${dna.craftStr}；灯光类型：${dna.lightingStr}；色温：${dna.cctStr}；氛围：${dna.ambStr}；主色调：${dna.colorStr}。${dna.otherReq ? `定制需求：${dna.otherReq}` : ''}\n`;
             prompt += `【当前区域】${zone}。${contentConstraint}\n`;
-            prompt += `【连续性规则】摄像机机位、焦距、角度可变化，但空间结构、装修风格、品牌VI、材质体系、色彩体系、灯光体系、整体布局必须与上述DNA完全一致，所有画面必须看起来是在同一个展厅内不同位置拍摄。\n`;
-            prompt += `【正立面铁律】相机完全正对此区域主要墙面/装置，零透视畸变，文字logo居中，清晰展示立体厚度、材质细节、灯槽光效。镜头采用前视图(front view/orthographic/full frontal elevation/straight on)。超高清8K渲染。`;
+            prompt +=
+                `【连续性规则】摄像机机位、焦距、角度可变化，但空间结构、装修风格、品牌VI、材质体系、色彩体系、灯光体系、整体布局必须与上述DNA完全一致，所有画面必须看起来是在同一个展厅内不同位置拍摄。\n`;
+            prompt +=
+                `【正立面铁律】相机完全正对此区域主要墙面/装置，零透视畸变，文字logo居中，清晰展示立体厚度、材质细节、灯槽光效。镜头采用前视图(front view/orthographic/full frontal elevation/straight on)。超高清8K渲染。`;
             return prompt;
         }
 
+        // ======================= 核心渲染：卡片式输出 ========================
         function renderOutput() {
             if (!currentDNA) {
                 currentDNA = buildSpaceDNA();
                 lockedZoneList = getStandardZones();
                 document.getElementById("dnaContent").innerHTML =
-                    `✅ 空间档案已锁定（Space DNA）<br>${formatDNA(currentDNA).replace(/\n/g, '<br>')}<br><br>📌 已锁定20个标准区域列表`;
-                showToast("已生成并锁定整体展厅规划（Space DNA）及20个完整区域", false);
+                    `✅ 空间档案已锁定<br>${formatDNA(currentDNA).replace(/\n/g, '<br>')}<br>📌 已锁定 ${lockedZoneList.length} 个空间区域`;
+                showToast("已生成并锁定整体展厅规划（Space DNA）", false);
                 lockedZoneList.forEach(z => selectedZones.add(z));
                 updateZoneList();
             }
@@ -994,36 +1043,41 @@
             }
 
             const zones = Array.from(selectedZones);
-            const prompts = zones.map(zone => ({
-                name: zone,
-                prompt: generateZonePrompt(currentDNA, zone)
-            }));
-
             const summary =
-                `🧬 基于锁定DNA生成 ${prompts.length} 个区域效果图（共选中${selectedZones.size}个区域） | 展厅：${currentDNA.hallName} | 每个区域独立生成提示词，独立复制。`;
-            let html = `<div class="summary-card">${escapeHtml(summary)}</div><div class="prompts-grid">`;
-            prompts.forEach(p => {
-                html += `<div class="prompt-card" data-prompt="${escapeHtml(p.prompt)}">
-                    <div class="card-header">
-                        <span class="design-name">📌 ${escapeHtml(p.name)}</span>
-                        <button class="copy-single" data-prompt="${escapeHtml(p.prompt)}">📋 复制此区域提示词</button>
+                `🧬 生成 ${zones.length} 个空间卡片 | 展厅：${currentDNA.hallName} | 每个卡片独立复制`;
+
+            let html = `<div class="summary-card">${escapeHtml(summary)}</div>`;
+            html += `<div class="prompts-grid">`;
+
+            zones.forEach((zone, idx) => {
+                const promptText = generateZonePrompt(currentDNA, zone, idx);
+                const designDesc = `【设计说明】${zone}位于展厅${idx+1}号位，采用${currentDNA.styleStr}风格，主色调为${currentDNA.colorStr}，重点展示${zone}核心功能。`;
+
+                html += `
+                    <div class="prompt-card" data-prompt="${escapeHtml(promptText)}">
+                        <div class="card-header">
+                            <div class="card-header-left">
+                                <span class="card-number">#${String(idx+1).padStart(2,'0')}</span>
+                                <span class="card-name">${escapeHtml(zone)}</span>
+                            </div>
+                            <button class="copy-single" data-prompt="${escapeHtml(promptText)}">📋 复制此区域提示词</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="design-desc">${escapeHtml(designDesc)}</div>
+                            <div class="prompt-text">${escapeHtml(promptText)}</div>
+                        </div>
                     </div>
-                    <div class="prompt-text">${escapeHtml(p.prompt)}</div>
-                </div>`;
+                `;
             });
+
             html += `</div>`;
             document.getElementById("dynamicContent").innerHTML = html;
             attachCopyEvents();
         }
 
-        // 独立复制事件绑定（每条提示词独立复制）
+        // 独立复制事件
         function attachCopyEvents() {
             document.querySelectorAll('.copy-single').forEach(btn => {
-                btn.removeEventListener('click', handleSingleCopy);
-                btn.addEventListener('click', handleSingleCopy);
-            });
-            document.querySelectorAll('.prompt-card .copy-single').forEach(btn => {
-                // 确保每个按钮绑定的都是自己的提示词
                 btn.removeEventListener('click', handleSingleCopy);
                 btn.addEventListener('click', handleSingleCopy);
             });
@@ -1031,16 +1085,11 @@
 
         async function handleSingleCopy(e) {
             const btn = e.currentTarget;
-            const promptText = btn.getAttribute('data-prompt') || btn.closest('.prompt-card')?.getAttribute('data-prompt');
-            // 如果按钮上没有 data-prompt，从同卡片的 prompt-text 中获取
-            let text = promptText;
-            if (!text) {
-                const card = btn.closest('.prompt-card');
-                const textElem = card?.querySelector('.prompt-text');
-                if (textElem) text = textElem.innerText;
-            }
+            const text = btn.getAttribute('data-prompt');
             if (text) {
-                await copyToClipboard(text, `✅ 已复制「${btn.closest('.prompt-card')?.querySelector('.design-name')?.textContent?.trim() || '区域'}」提示词`);
+                const card = btn.closest('.prompt-card');
+                const name = card?.querySelector('.card-name')?.textContent?.trim() || '区域';
+                await copyToClipboard(text, `✅ 已复制「${name}」提示词`);
                 btn.classList.add('copied');
                 btn.textContent = '✅ 已复制';
                 setTimeout(() => {
@@ -1054,8 +1103,12 @@
 
         // 复制全部
         async function copyAllPrompts() {
-            const allTexts = Array.from(document.querySelectorAll('.prompt-card .prompt-text')).map(el => el.innerText);
-            if (!allTexts.length) {
+            const allTexts = Array.from(document.querySelectorAll('.prompt-card')).map(card => {
+                const name = card.querySelector('.card-name')?.textContent?.trim() || '';
+                const prompt = card.querySelector('.prompt-text')?.innerText || '';
+                return `【${name}】\n${prompt}`;
+            });
+            if (!allTexts.length || allTexts.every(t => t.includes('未找到'))) {
                 showToast("❌ 没有可复制的内容，请先生成", true);
                 return;
             }
@@ -1067,9 +1120,9 @@
             currentDNA = null;
             lockedZoneList = [];
             selectedZones.clear();
-            document.getElementById("dnaContent").innerHTML = "⚜️ 空间档案已重置，下次生成时将重新规划完整展厅与20个区域列表。";
+            document.getElementById("dnaContent").innerHTML = "⚜️ 空间档案已重置，请重新生成。";
             updateZoneList();
-            showToast("Space DNA 已重置，可修改参数后重新生成整体规划", false);
+            showToast("Space DNA 已重置", false);
         }
 
         function escapeHtml(str) {
@@ -1101,12 +1154,21 @@
             document.getElementById("copyAllBtn").addEventListener("click", copyAllPrompts);
             document.getElementById("resetDnaBtn").addEventListener("click", resetDNA);
 
-            // 初始化区域列表（默认全选）
+            // 滑块控制选中数量
+            const slider = document.getElementById("groupCountSlider");
+            const valSpan = document.getElementById("groupCountValue");
+            slider.addEventListener("input", () => {
+                const target = parseInt(slider.value);
+                valSpan.textContent = target;
+                // 调整选中区域数量
+                let zones = (currentDNA && lockedZoneList.length > 0) ? lockedZoneList : getStandardZones();
+                selectedZones.clear();
+                zones.slice(0, target).forEach(z => selectedZones.add(z));
+                updateZoneList();
+            });
+
             updateZoneList();
-            // 默认全选
-            setTimeout(() => {
-                selectAllZones();
-            }, 100);
+            setTimeout(() => { selectAllZones(); }, 100);
         }
         init();
     </script>
