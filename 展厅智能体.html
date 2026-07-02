@@ -3,28 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>展厅全维设计大师 · 完整墙面材质库 | 1-50组 · 正立面引擎</title>
+    <title>展厅全维设计大师 | 完整20区域·独立复制 | 空间连续性锁定</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             background: #0a0e16;
             font-family: 'Inter', 'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
             color: #eef2ff;
             padding: 1.2rem;
         }
-
         .master-container {
             max-width: 1800px;
             margin: 0 auto;
         }
-
         .hero-banner {
-            background: linear-gradient(135deg, rgba(0,0,0,0.75), rgba(20,24,45,0.9)), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBmaWxsPSIjMjIyYTM1IiBmaWxsLW9wYWNpdHk9IjAuMjAiIGQ9Ik0wIDBoNDB2NDBIMHoiLz48cGF0aCBzdHJva2U9IiM0NDU1NjUiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTUgNWwzMCAzME0zNSA1TDUgMzUiLz48L3N2Zz4=');
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(20, 24, 45, 0.9)), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBmaWxsPSIjMjIyYTM1IiBmaWxsLW9wYWNpdHk9IjAuMjAiIGQ9Ik0wIDBoNDB2NDBIMHoiLz48cGF0aCBzdHJva2U9IiM0NDU1NjUiIHN0cm9rZS13aWR0aD0iMSIgZD0iTTUgNWwzMCAzME0zNSA1TDUgMzUiLz48L3N2Zz4=');
             background-repeat: repeat;
             border-radius: 2rem;
             padding: 1.5rem 2rem;
@@ -45,7 +42,6 @@
             border-left: 3px solid #D4AF37;
             padding-left: 1rem;
         }
-
         .top-input-card {
             background: rgba(14, 18, 27, 0.88);
             backdrop-filter: blur(8px);
@@ -55,14 +51,19 @@
             border: 1px solid rgba(212, 175, 55, 0.3);
             display: flex;
             flex-wrap: wrap;
-            gap: 1.5rem;
+            gap: 1rem;
             align-items: flex-end;
         }
         .input-group {
-            flex: 1;
+            flex: 2;
             min-width: 200px;
         }
-        .input-group label {
+        .input-group-sm {
+            flex: 1;
+            min-width: auto;
+        }
+        .input-group label,
+        .input-group-sm label {
             font-size: 0.7rem;
             letter-spacing: 1px;
             color: #D4AF37;
@@ -70,7 +71,8 @@
             margin-bottom: 0.3rem;
             font-weight: 600;
         }
-        .input-group input {
+        .input-group input,
+        .input-group-sm input {
             width: 100%;
             background: #0c0f18;
             border: 1px solid #2a2e3c;
@@ -83,9 +85,24 @@
         }
         .input-group input:focus {
             border-color: #D4AF37;
-            box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
         }
-
+        .ai-btn {
+            background: #2a2f3c;
+            border: 1px solid #D4AF37;
+            border-radius: 2rem;
+            padding: 0.6rem 1.2rem;
+            color: #D4AF37;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .ai-btn:hover {
+            background: #D4AF37;
+            color: #0a0c12;
+        }
         .section-card {
             background: rgba(14, 18, 27, 0.88);
             backdrop-filter: blur(8px);
@@ -128,6 +145,22 @@
             border-color: #D4AF37;
             font-weight: 600;
         }
+        .zone-btn {
+            background: #1e2538;
+            border: 1px solid #3a4055;
+            padding: 0.25rem 0.8rem;
+            border-radius: 1.5rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #cbd5e6;
+        }
+        .zone-btn.active {
+            background: #D4AF37;
+            color: #0a0c12;
+            border-color: #D4AF37;
+            font-weight: 600;
+        }
         .color-btn {
             display: inline-flex;
             align-items: center;
@@ -138,20 +171,30 @@
             padding: 0.2rem 0.8rem 0.2rem 0.4rem;
             cursor: pointer;
             font-size: 0.7rem;
+            transition: 0.1s;
         }
         .color-swatch {
             width: 18px;
             height: 18px;
             border-radius: 50%;
             display: inline-block;
-            box-shadow: 0 0 0 1px rgba(255,255,200,0.4);
+            box-shadow: 0 0 0 1px rgba(255, 255, 200, 0.4);
         }
         .color-btn.active {
             background: #2a334f;
             border-color: #D4AF37;
             box-shadow: 0 0 4px #D4AF37;
         }
-        .two-columns, .three-grid {
+        .color-group-title {
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-top: 0.5rem;
+            margin-bottom: 0.3rem;
+            width: 100%;
+        }
+        .two-columns,
+        .three-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 1rem;
@@ -160,12 +203,61 @@
             flex: 1;
             min-width: 260px;
         }
+        .zone-preview-card {
+            background: rgba(20, 28, 40, 0.6);
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #D4AF37;
+        }
+        .zone-title {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .zone-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 0.2rem;
+        }
+        .select-all-btn {
+            background: #2a2f3c;
+            border: none;
+            border-radius: 1rem;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.65rem;
+            color: #D4AF37;
+            cursor: pointer;
+        }
+        .dna-card {
+            background: linear-gradient(135deg, #11161f, #0c0f18);
+            border: 1px solid #D4AF37;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .dna-content {
+            font-size: 0.7rem;
+            color: #cbd5e6;
+            margin-top: 6px;
+            line-height: 1.4;
+            max-height: 120px;
+            overflow-y: auto;
+        }
         .generate-bar {
             display: flex;
             gap: 1rem;
             align-items: flex-end;
             flex-wrap: wrap;
-            background: rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.3);
             border-radius: 1.5rem;
             padding: 0.8rem 1rem;
             margin-bottom: 1rem;
@@ -200,14 +292,10 @@
             cursor: pointer;
             transition: 0.2s;
         }
-        .generate-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 4px 12px rgba(212,175,55,0.4);
-        }
         .output-area {
             background: #0b0f17;
             border-radius: 1.5rem;
-            border: 1px solid rgba(212,175,55,0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
             margin-top: 1rem;
         }
         .output-header {
@@ -239,21 +327,25 @@
             padding: 1rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            max-height: 650px;
+            gap: 1.2rem;
+            max-height: 750px;
             overflow-y: auto;
         }
         .prompt-card {
             background: #11161f;
             border-radius: 1rem;
             border: 1px solid #252c38;
+            overflow: hidden;
         }
         .card-header {
             background: #181f2b;
             padding: 0.5rem 1rem;
             display: flex;
             justify-content: space-between;
+            align-items: center;
             border-radius: 1rem 1rem 0 0;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
         .design-name {
             font-weight: 600;
@@ -261,21 +353,34 @@
             font-size: 0.8rem;
         }
         .copy-single {
-            background: #252e3c;
+            background: #D4AF37;
             border: none;
-            padding: 0.2rem 0.7rem;
-            border-radius: 1rem;
-            color: #D4AF37;
+            padding: 0.25rem 1rem;
+            border-radius: 1.5rem;
+            color: #0a0c12;
+            font-weight: 600;
+            font-size: 0.7rem;
             cursor: pointer;
+            transition: 0.15s;
+        }
+        .copy-single:hover {
+            background: #F3E5AB;
+            transform: scale(1.02);
+        }
+        .copy-single.copied {
+            background: #43A047;
+            color: #fff;
         }
         .prompt-text {
             padding: 0.7rem 1rem;
-            font-family: monospace;
+            font-family: 'Courier New', monospace;
             font-size: 0.72rem;
-            line-height: 1.4;
+            line-height: 1.5;
             color: #cfdef5;
             white-space: pre-wrap;
             word-break: break-word;
+            background: #0c101a;
+            border-radius: 0 0 1rem 1rem;
         }
         .toast-message {
             position: fixed;
@@ -289,9 +394,8 @@
             font-size: 0.8rem;
             font-weight: bold;
             z-index: 9999;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
             pointer-events: none;
-            transition: opacity 0.2s;
         }
         footer {
             text-align: center;
@@ -300,401 +404,711 @@
             color: #6a758f;
         }
         @media (max-width: 800px) {
-            .opt-btn, .color-btn { font-size: 0.65rem; }
-            .top-input-card { flex-direction: column; align-items: stretch; }
+            .opt-btn,
+            .zone-btn {
+                font-size: 0.65rem;
+            }
         }
     </style>
 </head>
 <body>
-<div class="master-container">
-    <div class="hero-banner">
-        <h1>🏛️ 展厅全维设计大师 | 完整墙面材质库</h1>
-        <div class="sub">全系统按钮 · 1~50组自由生成 · 双重复制机制 · 零透视正视图</div>
-    </div>
+    <div class="master-container">
+        <div class="hero-banner">
+            <h1>🏛️ 展厅全维设计大师 | 完整20区域 · 独立复制</h1>
+            <div class="sub">同一展厅·20个独立区域·每条独立复制 | 空间连续性锁定 | 正立面引擎</div>
+        </div>
 
-    <!-- 展厅名称 + 其他需求/材质定制 移至最上方 -->
-    <div class="top-input-card">
-        <div class="input-group">
-            <label>🏷️ 展厅名称 / 主题</label>
-            <input type="text" id="exhibitionName" value="无界·数字星穹" placeholder="例：星海未来科技馆">
-        </div>
-        <div class="input-group">
-            <label>➕ 其他需求 / 材质定制（可选）</label>
-            <input type="text" id="otherReq" placeholder="例：超白玻璃、镜面不锈钢、全息投影">
-        </div>
-    </div>
-
-    <!-- 展厅分类 + 风格系统 -->
-    <div class="section-card">
-        <div class="section-title">📂 展厅设计总分类（母类+二级）</div>
-        <div class="btn-group-flex" id="primaryCatGroup"></div>
-        <div class="btn-group-flex" id="secondaryCatGroup"></div>
-        <div class="section-title" style="margin-top: 8px;">🎨 风格系统（Style System）</div>
-        <div class="btn-group-flex" id="styleSystemGroup"></div>
-    </div>
-
-    <!-- 系统数据库区域（地面/顶面/金属/玻璃/发光/工艺/尺寸/灯光/色温/氛围/墙面/颜色） -->
-    <div class="three-grid">
-        <div class="col">
-            <div class="section-card"><div class="section-title">🪨 地面系统数据库</div><div class="btn-group-flex" id="floorSysGroup"></div></div>
-            <div class="section-card"><div class="section-title">☁️ 顶面系统数据库</div><div class="btn-group-flex" id="ceilingSysGroup"></div></div>
-            <div class="section-card"><div class="section-title">⚙️ 金属系统数据库</div><div class="btn-group-flex" id="metalSysGroup"></div></div>
-        </div>
-        <div class="col">
-            <div class="section-card"><div class="section-title">🔮 玻璃/透明系统</div><div class="btn-group-flex" id="glassSysGroup"></div></div>
-            <div class="section-card"><div class="section-title">💡 发光材质系统</div><div class="btn-group-flex" id="lightMaterialSysGroup"></div></div>
-            <div class="section-card"><div class="section-title">🛠️ 展厅工艺系统</div><div class="btn-group-flex" id="craftSysGroup"></div></div>
-        </div>
-        <div class="col">
-            <div class="section-card"><div class="section-title">📐 展厅尺寸系统</div><div class="btn-group-flex" id="dimensionSysGroup"></div></div>
-            <div class="section-card"><div class="section-title">💡 灯光类型系统</div><div class="btn-group-flex" id="lightingTypeGroup"></div></div>
-            <div class="section-card"><div class="section-title">🌡️ 色温体系</div><div class="btn-group-flex" id="cctGroup"></div></div>
-        </div>
-    </div>
-    <div class="two-columns">
-        <div class="col">
-            <div class="section-card"><div class="section-title">✨ 展厅氛围系统</div><div class="btn-group-flex" id="ambienceGroup"></div></div>
-            <div class="section-card"><div class="section-title" style="font-size:0.7rem;">🧱 墙面材质系统（完整库 · 可多选）</div>
-                <div class="btn-group-flex" id="wallMaterialGroup" style="max-height: 280px; overflow-y: auto; border: 1px solid #2a2f3c; border-radius: 1rem; padding: 0.5rem; background: rgba(0,0,0,0.2);"></div>
+        <!-- 展厅名称 + AI适配按钮 + 其他需求 -->
+        <div class="top-input-card">
+            <div class="input-group">
+                <label>🏷️ 展厅名称 / 主题</label>
+                <input type="text" id="exhibitionName" value="无界·数字星穹" placeholder="例：星海未来科技馆">
+            </div>
+            <div class="input-group-sm">
+                <label style="opacity:0;">AI</label>
+                <button class="ai-btn" id="aiAdaptBtn">✨ AI智能适配</button>
+            </div>
+            <div class="input-group">
+                <label>➕ 其他需求 / 材质定制（可选）</label>
+                <input type="text" id="otherReq" placeholder="例：超白玻璃、镜面不锈钢、全息投影">
             </div>
         </div>
-        <div class="col">
-            <div class="section-card"><div class="section-title">🎨 颜色系统 · 色块+文字</div><div class="btn-group-flex" id="colorPaletteGroup" style="flex-wrap: wrap; gap: 6px;"></div></div>
+
+        <!-- 展厅分类 + 风格系统 -->
+        <div class="section-card">
+            <div class="section-title">📂 展厅设计总分类（母类+二级）</div>
+            <div class="btn-group-flex" id="primaryCatGroup"></div>
+            <div class="btn-group-flex" id="secondaryCatGroup"></div>
+            <div class="section-title" style="margin-top: 8px;">🎨 风格系统（Style System）</div>
+            <div class="btn-group-flex" id="styleSystemGroup"></div>
         </div>
+
+        <!-- 系统数据库区域（完整9大系统） -->
+        <div class="three-grid">
+            <div class="col">
+                <div class="section-card"><div class="section-title">🪨 地面系统数据库</div><div class="btn-group-flex" id="floorSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">☁️ 顶面系统数据库</div><div class="btn-group-flex" id="ceilingSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">⚙️ 金属系统数据库</div><div class="btn-group-flex" id="metalSysGroup"></div></div>
+            </div>
+            <div class="col">
+                <div class="section-card"><div class="section-title">🔮 玻璃/透明系统</div><div class="btn-group-flex" id="glassSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">💡 发光材质系统</div><div class="btn-group-flex" id="lightMaterialSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">🛠️ 展厅工艺系统</div><div class="btn-group-flex" id="craftSysGroup"></div></div>
+            </div>
+            <div class="col">
+                <div class="section-card"><div class="section-title">📐 展厅尺寸系统</div><div class="btn-group-flex" id="dimensionSysGroup"></div></div>
+                <div class="section-card"><div class="section-title">💡 灯光类型系统</div><div class="btn-group-flex" id="lightingTypeGroup"></div></div>
+                <div class="section-card"><div class="section-title">🌡️ 色温体系</div><div class="btn-group-flex" id="cctGroup"></div></div>
+            </div>
+        </div>
+        <div class="two-columns">
+            <div class="col">
+                <div class="section-card"><div class="section-title">✨ 展厅氛围系统</div><div class="btn-group-flex" id="ambienceGroup"></div></div>
+                <div class="section-card">
+                    <div class="section-title">🧱 墙面材质系统（完整库）</div>
+                    <div class="btn-group-flex" id="wallMaterialGroup" style="max-height: 250px; overflow-y: auto; border: 1px solid #2a2f3c; border-radius: 1rem; padding: 0.5rem;"></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="section-card">
+                    <div class="section-title">🎨 颜色系统 · 色块+文字（多选）</div>
+                    <div id="colorPaletteGroup" style="max-height: 380px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: start; padding: 0.2rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Space DNA 显示卡片 -->
+        <div class="dna-card">
+            <div class="section-title" style="margin-bottom: 0.2rem;">🧬 Space DNA（统一空间档案）— 生成后锁定</div>
+            <div class="dna-content" id="dnaContent">⚜️ 点击「生成展厅DNA并输出效果图」按钮，系统将自动创建整体规划并锁定空间连续性。</div>
+        </div>
+
+        <!-- 区域规划预览卡片（20个完整区域） -->
+        <div class="zone-preview-card">
+            <div class="zone-title">
+                🗺️ 完整20区域（每个区域独立生成提示词+独立复制按钮）
+                <div>
+                    <button class="select-all-btn" id="selectAllZonesBtn">全选</button>
+                    <button class="select-all-btn" id="deselectAllZonesBtn" style="margin-left: 0.5rem;">清空</button>
+                </div>
+            </div>
+            <div class="zone-list" id="zoneListContainer"></div>
+            <div style="font-size:0.65rem; color:#8f9bb3; margin-top: 0.3rem;">💡 共20个标准区域：入口形象区、前厅接待区、序厅、企业介绍区、发展历程区、产品展示区、技术展示区、场景体验区、互动体验区、案例展示区、荣誉资质区、文化展示区、洽谈区、会议区、直播区、打卡区、导视区、储物区、办公区、配套后勤区。每个区域独立生成提示词，独立复制。</div>
+        </div>
+
+        <!-- 生成数量控制 + 生成按钮 + 重置DNA按钮 -->
+        <div class="generate-bar">
+            <div class="group-slider">
+                <label>📊 生成区域效果图组数 (1~50): <span id="groupCountValue">20</span></label>
+                <input type="range" id="groupCountSlider" min="1" max="50" value="20" step="1">
+            </div>
+            <button class="generate-btn" id="generateBtn">✦ 生成展厅DNA + 多区域效果图 ✦</button>
+            <button class="generate-btn" id="resetDnaBtn" style="background: #2a2f3c; color:#D4AF37;">↺ 重置DNA & 重新规划</button>
+        </div>
+
+        <div class="output-area">
+            <div class="output-header">
+                <h3 style="font-size:0.9rem;">📐 同一展厅 · 各区域正立面 (每条独立复制)</h3>
+                <button class="copy-all-btn" id="copyAllBtn">📋 复制全部提示词</button>
+            </div>
+            <div id="dynamicContent">
+                <div class="summary-card">⚜️ 点击上方按钮，系统将先锁定整体展厅DNA，再根据勾选区域生成效果图，每个区域独立展示并带复制按钮。</div>
+                <div class="prompts-grid" style="text-align:center; padding:2rem;">✨ 配置完成点击生成 ✨</div>
+            </div>
+        </div>
+        <footer>正视图强制关键词：front view · orthographic · full frontal elevation · straight on · 空间连续性锁定：同一DNA，区域专一，每条提示词独立复制。</footer>
     </div>
 
-    <!-- 生成数量控制 + 生成按钮 -->
-    <div class="generate-bar">
-        <div class="group-slider">
-            <label>📊 生成组数 (1~50): <span id="groupCountValue">20</span></label>
-            <input type="range" id="groupCountSlider" min="1" max="50" value="20" step="1">
-        </div>
-        <button class="generate-btn" id="generateBtn">✦ 生成 正立面 展厅方案 ✦</button>
-        <button class="generate-btn" id="resetSelectionBtn" style="background: #2a2f3c; color:#D4AF37;">↺ 重置全部选择</button>
-    </div>
-
-    <div class="output-area">
-        <div class="output-header">
-            <h3 style="font-size:0.9rem;">📐 正立面全览 (Front Elevation · 零透视)</h3>
-            <button class="copy-all-btn" id="copyAllBtn">📋 复制全部提示词</button>
-        </div>
-        <div id="dynamicContent">
-            <div class="summary-card">⚜️ 点击「生成」按钮，将根据当前所有选中参数生成1~50组独立提示词</div>
-            <div class="prompts-grid" style="text-align:center; padding:2rem;">✨ 配置完成点击生成 ✨</div>
-        </div>
-    </div>
-    <footer>正视图强制关键词：front view · orthographic · full frontal elevation · straight on · 立体厚度/材质倒角可见</footer>
-</div>
-
-<script>
-    // ======================= 展厅分类 =======================
-    const primaryMap = {
-        "企业展厅": ["企业文化馆", "品牌馆", "荣誉馆"], "科技展厅": ["AI展厅", "机器人展厅", "芯片科技馆", "未来科技馆"],
-        "数字展厅": ["沉浸式体验馆", "互动多媒体厅", "数字艺术馆"], "博物馆展厅": ["历史博物馆", "文化博物馆", "文物展厅"],
-        "党建展厅": ["红色文化馆", "党史教育馆"], "文旅展厅": ["城市规划馆", "旅游体验馆"], "汽车展厅": ["新能源展厅", "豪车馆", "4S概念厅"],
-        "房地产展厅": ["沙盘展示厅", "样板间概念馆"], "产品展厅": ["手机科技馆", "家电展厅", "工业设备馆"], "商业快闪展厅": ["商场中庭快闪", "IP主题展"],
-        "艺术展厅": ["美术馆", "当代艺术馆"], "医疗展厅": ["健康科技馆", "智慧医疗展厅"], "教育展厅": ["校史馆", "未来教育馆"],
-        "军事展厅": ["国防馆", "航空科技馆"], "新中式展厅": ["茶文化馆", "国潮风尚厅"], "珠宝奢侈品展厅": ["高端精品厅", "珠宝艺术馆"],
-        "非遗文化展厅": ["民俗工艺馆", "传统非遗馆"]
-    };
-    const primaryKeys = Object.keys(primaryMap);
-
-    const styleSystemList = ["未来科技风", "AI数字展厅", "元宇宙展厅", "赛博朋克", "数据流风格", "品牌企业展厅", "产品发布展厅", "零售体验馆", "商业快闪展厅", "博物馆风格", "红色党建展厅", "非遗文化馆", "城市规划馆", "当代艺术展", "极简艺术空间", "沉浸式艺术馆", "新中式展厅", "国潮文化空间", "东方禅意空间"];
-
-    const floorSys = ["环氧自流平（工业/科技）", "金刚砂耐磨地坪", "PVC商用地胶", "SPC锁扣地板", "复合强化地板", "水磨石（商业/文化）", "微水泥地面", "岩板地面（高端）", "仿石瓷砖", "透光水泥", "黑色镜面石材", "意大利大理石（卡拉拉/爵士白）", "定制拼花地面（LOGO）", "金属嵌条地面导视", "LED互动地面", "防静电地板", "防滑橡胶地面", "模块化拼装地板", "软包地面"];
-    const ceilingSys = ["石膏板平顶", "双层石膏吊顶", "铝扣板吊顶", "PVC吊顶（临展）", "黑色喷漆裸顶（工业风）", "铝方通吊顶", "开放式管线顶", "格栅吊顶", "曲面造型吊顶", "波浪形吊顶", "镂空结构吊顶", "分区悬浮顶设计", "光带嵌入式顶面", "LED星空顶", "光纤星点顶", "全息投影顶", "灯膜柔光顶", "动态RGB天幕"];
-    const metalSys = ["铝型材", "镀锌钢板", "铁艺结构", "不锈钢304/201", "拉丝不锈钢", "镜面不锈钢", "喷砂不锈钢", "阳极氧化铝", "烤漆金属板", "黑钛不锈钢", "香槟金不锈钢", "玫瑰金金属", "铜拉丝板", "古铜做旧金属", "镂空金属板", "激光切割造型板", "金属网结构", "参数化金属曲面", "模块化拼接金属"];
-    const glassSys = ["普通透明玻璃", "超白玻璃（展厅标准）", "钢化玻璃", "磨砂玻璃", "长虹玻璃", "灰玻", "彩釉玻璃", "喷砂图案玻璃", "调光玻璃（通电透明/雾化）", "LED显示玻璃", "透明屏玻璃", "互动触控玻璃", "亚克力板（透明/磨砂/发光）", "PC耐力板", "树脂透明结构体", "光学树脂板"];
-    const lightMaterialSys = ["LED灯带", "筒灯", "射灯", "面板灯", "亚克力发光字", "灯箱布（软膜灯箱）", "导光板", "霓虹灯管", "光纤灯系统", "洗墙灯", "地脚灯", "嵌入式线性灯", "悬浮灯带", "轮廓光系统", "RGB动态灯光系统", "感应互动发光地面", "LED屏幕墙", "裸眼3D光幕", "全息投影光场"];
-    const craftSys = ["UV喷绘", "丝印工艺", "UV平板打印", "雕刻切割（CNC）", "激光切割", "烤漆工艺（汽车级）", "氟碳喷涂", "电镀（金/银/铜）", "氧化处理", "做旧工艺", "无缝拼接", "隐藏式收口", "模块化装配", "卡扣式结构", "可拆卸展陈系统", "3D浮雕雕刻", "微雕工艺", "光影雕刻", "参数化曲面加工", "数控一体化加工"];
-    const dimensionSys = ["小型展厅 100–300㎡", "中型展厅 300–1000㎡", "大型展厅 1000–5000㎡", "超大型展馆 5000㎡+", "层高3.2m–4.5m常规", "层高4m–6m商业展厅", "层高6m–12m科技馆", "层高12m–30m+展览中心", "展柜高900–1200mm", "展墙高2400–3600mm", "信息墙1800–2400mm", "主视觉墙3000–6000mm", "单人通道900mm", "双人通道1200–1500mm", "主动线1800–3000mm", "展馆主通道3000–6000mm"];
-    const lightingTypes = ["筒灯(均匀)", "面板灯(大面积)", "轨道射灯(重点)", "线性灯(导视)", "洗墙灯(墙面拉伸)", "地脚灯(导向)", "星空灯(沉浸)", "RGB全彩互动"];
-    const cctOptions = ["3000K 暖光(奢华/文化)", "4000K 中性光(商业)", "6000K 冷白(科技)", "RGB动态变色(展演)"];
-    const ambienceOptions = ["沉浸式", "未来感", "高级感", "科技感", "国潮感", "艺术感", "仪式感", "极简感", "赛博朋克", "东方禅意", "元宇宙", "光影艺术"];
-
-    // ======================= 墙面材质系统（完整列表，严格按照用户输入，未删减修改）=======================
-    const wallMaterials = [
-        "乳胶漆", "哑光乳胶漆", "丝绒乳胶漆", "抗污乳胶漆", "防霉乳胶漆", "净味乳胶漆", "艺术漆", "微水泥", "雅晶石", "威尼斯灰泥", "肌理漆", "洞石漆", "金属艺术漆", "砂岩漆", "稻草漆", "夯土漆", "贝壳粉艺术漆", "马来漆", "仿石漆", "仿清水混凝土漆", "硅藻泥", "矿物涂料", "水泥漆", "石灰基涂料", "浮雕漆", "裂纹漆", "珠光漆", "金属颗粒漆",
-        "木饰面", "天然木皮", "科技木皮", "胡桃木饰面", "白橡木饰面", "柚木饰面", "樱桃木饰面", "黑檀木饰面", "烟熏木饰面", "碳化木饰面", "开放漆木饰面", "封闭漆木饰面", "高光木饰面", "木格栅", "竖向木格栅", "横向木格栅", "弧形木格栅", "参数化木格栅", "穿孔木饰面", "吸音木板", "生态木", "竹木纤维板", "KD板", "木纹铝板", "木纹金属板",
-        "不锈钢板", "拉丝不锈钢", "镜面不锈钢", "黑钛不锈钢", "香槟金不锈钢", "古铜不锈钢", "玫瑰金不锈钢", "水波纹不锈钢", "蚀刻不锈钢", "镂空不锈钢", "蜂窝不锈钢", "铝单板", "冲孔铝板", "穿孔铝板", "铝蜂窝板", "波纹铝板", "氧化铝板", "氟碳铝板", "烤漆金属板", "镀锌钢板", "铁艺板", "铜板", "黄铜板", "红铜板", "钛金板", "参数化金属墙", "金属网墙", "金属折板墙", "金属波浪墙",
-        "石材墙", "天然大理石", "爵士白", "鱼肚白", "雪花白", "黑白根", "奢石", "洞石", "砂岩", "花岗岩", "火烧石", "水磨石", "岩板", "人造石", "石英石", "亚克力石材", "玉石板", "透光石", "文化石", "蘑菇石", "粗矿石墙",
-        "超白玻璃", "钢化玻璃", "夹胶玻璃", "灰玻", "茶玻", "长虹玻璃", "磨砂玻璃", "彩釉玻璃", "水纹玻璃", "夹丝玻璃", "压花玻璃", "渐变玻璃", "调光玻璃", "LED玻璃", "透明显示玻璃", "互动触控玻璃", "亚克力板", "透明亚克力", "磨砂亚克力", "发光亚克力", "导光亚克力", "PC耐力板", "树脂板", "光学树脂板",
-        "软膜灯箱", "UV灯膜", "柔光灯膜", "透光膜", "发光灯箱墙", "LED拼接墙", "小间距LED墙", "裸眼3D墙", "数字媒体墙", "投影互动墙", "全息投影墙", "全息纱幕墙", "光影艺术墙", "感应互动墙", "霓虹灯墙", "灯带发光墙", "线性灯发光墙", "像素灯墙", "动态RGB灯光墙",
-        "皮革硬包", "PU硬包", "超纤皮硬包", "布艺软包", "吸音软包", "聚酯纤维吸音板", "穿孔吸音板", "陶铝吸音板", "木丝吸音板", "玻镁吸音板", "海藻泥吸音墙",
-        "绿植墙", "苔藓植物墙", "仿真植物墙", "水景墙", "流水艺术墙", "参数化艺术墙", "曲面艺术墙", "雕刻艺术墙", "浮雕墙", "CNC雕刻墙", "激光雕刻墙", "3D打印艺术墙", "装置艺术墙", "机械动态墙", "AI数字纹理墙",
-        "模块化展示墙", "磁吸展示墙", "快装展墙", "喷绘墙", "UV高清喷绘墙", "写真墙", "灯布墙", "卡布灯箱墙", "磁吸画面墙", "企业文化墙", "LOGO形象墙", "时间轴文化墙", "荣誉墙", "发光字墙", "党建文化墙", "国潮艺术墙", "新中式山水墙", "赛博朋克发光墙", "未来科技数据墙", "宇宙星空墙", "沉浸式数字艺术墙"
-    ];
-
-    // 颜色系统完整色块
-    const colorPalette = [
-        { name:"深空蓝", hex:"#0B1F3A", group:"科技" },{ name:"电光蓝", hex:"#0066FF", group:"科技" },{ name:"星际黑", hex:"#111111", group:"科技" },{ name:"数字紫", hex:"#6A5CFF", group:"科技" },{ name:"冷银灰", hex:"#BFC7D5", group:"科技" },{ name:"雾白", hex:"#F0F4FA", group:"科技" },
-        { name:"黑金", hex:"#1E1A0C", group:"高端商务" },{ name:"香槟金", hex:"#D4AF37", group:"高端商务" },{ name:"深咖", hex:"#5C3A21", group:"高端商务" },{ name:"墨黑", hex:"#1A1A1A", group:"高端商务" },{ name:"酒红", hex:"#8B0000", group:"高端商务" },{ name:"珍珠白", hex:"#F8F8FC", group:"高端商务" },
-        { name:"原木色", hex:"#9C6B3F", group:"自然生态" },{ name:"橄榄绿", hex:"#2E5E3F", group:"自然生态" },{ name:"苔藓绿", hex:"#5B6B3A", group:"自然生态" },{ name:"沙岩色", hex:"#D6C3A5", group:"自然生态" },{ name:"米白", hex:"#F2E9DC", group:"自然生态" },{ name:"浅棕", hex:"#C2A578", group:"自然生态" },
-        { name:"朱砂红", hex:"#C40000", group:"国潮" },{ name:"黛青", hex:"#243447", group:"国潮" },{ name:"宣纸白", hex:"#F8F4E8", group:"国潮" },{ name:"琉璃金", hex:"#D4AF37", group:"国潮" },{ name:"松石绿", hex:"#2F6B5A", group:"国潮" },{ name:"墨黑(国潮)", hex:"#1C1C1C", group:"国潮" },
-        { name:"蓝紫渐变", hex:"linear-gradient(135deg,#2b2d8c,#9b4dff)", group:"数字未来" },{ name:"青蓝光", hex:"#00E5FF", group:"数字未来" },{ name:"虚拟粉紫", hex:"#C154F0", group:"数字未来" },{ name:"黑蓝渐变", hex:"linear-gradient(135deg,#0a0f2a,#0055AA)", group:"数字未来" },{ name:"AI霓虹色", hex:"#FF2A7A", group:"数字未来" }
-    ];
-
-    // 全局状态
-    let selections = {
-        primary: "科技展厅", secondary: "默认综合", styleSys: ["未来科技风"],
-        floorSys: ["环氧自流平（工业/科技）"], ceilingSys: ["金属格栅吊顶"], metalSys: ["拉丝不锈钢"], glassSys: ["超白玻璃（展厅标准）"], lightMaterialSys: ["LED灯带"], craftSys: ["无缝拼接"], dimensionSys: ["层高4m–6m商业展厅", "主动线1800–3000mm"],
-        lighting: ["轨道射灯(重点)"], cct: ["6000K 冷白(科技)"], ambience: ["科技感"], walls: ["微水泥"], colors: ["深空蓝", "电光蓝"]
-    };
-
-    function showToast(msg, isError = false) {
-        const toast = document.createElement('div');
-        toast.className = 'toast-message';
-        toast.textContent = msg;
-        toast.style.background = isError ? '#b91c1c' : '#D4AF37';
-        toast.style.color = isError ? '#fff' : '#0a0c12';
-        document.body.appendChild(toast);
-        setTimeout(() => toast.remove(), 2000);
-    }
-
-    async function copyToClipboard(text, successMsg = "✓ 复制成功") {
-        if (navigator.clipboard && window.isSecureContext) {
-            try {
-                await navigator.clipboard.writeText(text);
-                showToast(successMsg);
-                return true;
-            } catch (err) { console.warn(err); }
-        }
-        try {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.top = '-9999px';
-            document.body.appendChild(textarea);
-            textarea.select();
-            const success = document.execCommand('copy');
-            document.body.removeChild(textarea);
-            if (success) { showToast(successMsg); return true; }
-            else throw new Error();
-        } catch (err) {
-            showToast("❌ 复制失败，请手动选择文本", true);
-            return false;
-        }
-    }
-
-    function renderButtonGroup(containerId, items, groupKey, multi = true) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        container.innerHTML = "";
-        items.forEach(item => {
-            const active = selections[groupKey]?.includes(item) || false;
-            const btn = document.createElement("button");
-            btn.className = `opt-btn ${active ? 'active' : ''}`;
-            btn.textContent = item;
-            btn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                if (multi) {
-                    let arr = selections[groupKey] || [];
-                    if (arr.includes(item)) arr = arr.filter(i => i !== item);
-                    else arr.push(item);
-                    selections[groupKey] = arr;
-                } else {
-                    selections[groupKey] = [item];
-                }
-                renderButtonGroup(containerId, items, groupKey, multi);
-            });
-            container.appendChild(btn);
-        });
-    }
-
-    function renderColorSystem() {
-        const container = document.getElementById("colorPaletteGroup");
-        if (!container) return;
-        container.innerHTML = "";
-        colorPalette.forEach(c => {
-            const active = selections.colors?.includes(c.name) || false;
-            const btn = document.createElement("button");
-            btn.className = `color-btn ${active ? 'active' : ''}`;
-            const swatch = document.createElement("span");
-            swatch.className = "color-swatch";
-            if (c.name.includes("渐变")) swatch.style.background = c.hex;
-            else swatch.style.backgroundColor = c.hex;
-            const textSpan = document.createElement("span");
-            textSpan.textContent = c.name;
-            btn.appendChild(swatch);
-            btn.appendChild(textSpan);
-            btn.addEventListener("click", () => {
-                let arr = selections.colors || [];
-                if (arr.includes(c.name)) arr = arr.filter(i => i !== c.name);
-                else arr.push(c.name);
-                selections.colors = arr;
-                renderColorSystem();
-            });
-            container.appendChild(btn);
-        });
-    }
-
-    function renderPrimary() {
-        const cont = document.getElementById("primaryCatGroup");
-        if (!cont) return;
-        cont.innerHTML = "";
-        primaryKeys.forEach(key => {
-            const btn = document.createElement("button");
-            btn.className = `opt-btn ${selections.primary === key ? 'active' : ''}`;
-            btn.textContent = key;
-            btn.addEventListener("click", () => {
-                selections.primary = key;
-                selections.secondary = "默认综合";
-                renderPrimary();
-                renderSecondary();
-            });
-            cont.appendChild(btn);
-        });
-    }
-    function renderSecondary() {
-        const current = selections.primary;
-        const subs = primaryMap[current] || ["综合展馆"];
-        const container = document.getElementById("secondaryCatGroup");
-        if (!container) return;
-        container.innerHTML = "";
-        const def = document.createElement("button");
-        def.className = `opt-btn ${selections.secondary === "默认综合" ? 'active' : ''}`;
-        def.textContent = "默认综合";
-        def.addEventListener("click", () => { selections.secondary = "默认综合"; renderSecondary(); });
-        container.appendChild(def);
-        subs.forEach(sub => {
-            const btn = document.createElement("button");
-            btn.className = `opt-btn ${selections.secondary === sub ? 'active' : ''}`;
-            btn.textContent = sub;
-            btn.addEventListener("click", () => { selections.secondary = sub; renderSecondary(); });
-            container.appendChild(btn);
-        });
-    }
-
-    function resetSelections() {
-        selections = {
-            primary: "科技展厅", secondary: "默认综合", styleSys: ["未来科技风"],
-            floorSys: ["环氧自流平（工业/科技）"], ceilingSys: ["金属格栅吊顶"], metalSys: ["拉丝不锈钢"], glassSys: ["超白玻璃（展厅标准）"], lightMaterialSys: ["LED灯带"], craftSys: ["无缝拼接"], dimensionSys: ["层高4m–6m商业展厅", "主动线1800–3000mm"],
-            lighting: ["轨道射灯(重点)"], cct: ["6000K 冷白(科技)"], ambience: ["科技感"], walls: ["微水泥"], colors: ["深空蓝", "电光蓝"]
+    <script>
+        // ======================= 完整数据定义 ========================
+        const primaryMap = {
+            "企业展厅": ["企业文化馆", "品牌馆", "荣誉馆"],
+            "科技展厅": ["AI展厅", "机器人展厅", "芯片科技馆", "未来科技馆"],
+            "数字展厅": ["沉浸式体验馆", "互动多媒体厅", "数字艺术馆"],
+            "博物馆展厅": ["历史博物馆", "文化博物馆", "文物展厅"],
+            "党建展厅": ["红色文化馆", "党史教育馆"],
+            "文旅展厅": ["城市规划馆", "旅游体验馆"],
+            "汽车展厅": ["新能源展厅", "豪车馆", "4S概念厅"],
+            "房地产展厅": ["沙盘展示厅", "样板间概念馆"],
+            "产品展厅": ["手机科技馆", "家电展厅", "工业设备馆"],
+            "商业快闪展厅": ["商场中庭快闪", "IP主题展"],
+            "艺术展厅": ["美术馆", "当代艺术馆"],
+            "医疗展厅": ["健康科技馆", "智慧医疗展厅"],
+            "教育展厅": ["校史馆", "未来教育馆"],
+            "军事展厅": ["国防馆", "航空科技馆"],
+            "新中式展厅": ["茶文化馆", "国潮风尚厅"],
+            "珠宝奢侈品展厅": ["高端精品厅", "珠宝艺术馆"],
+            "非遗文化展厅": ["民俗工艺馆", "传统非遗馆"]
         };
-        renderPrimary(); renderSecondary();
-        renderButtonGroup("styleSystemGroup", styleSystemList, "styleSys", true);
-        renderButtonGroup("floorSysGroup", floorSys, "floorSys", true);
-        renderButtonGroup("ceilingSysGroup", ceilingSys, "ceilingSys", true);
-        renderButtonGroup("metalSysGroup", metalSys, "metalSys", true);
-        renderButtonGroup("glassSysGroup", glassSys, "glassSys", true);
-        renderButtonGroup("lightMaterialSysGroup", lightMaterialSys, "lightMaterialSys", true);
-        renderButtonGroup("craftSysGroup", craftSys, "craftSys", true);
-        renderButtonGroup("dimensionSysGroup", dimensionSys, "dimensionSys", true);
-        renderButtonGroup("lightingTypeGroup", lightingTypes, "lighting", true);
-        renderButtonGroup("cctGroup", cctOptions, "cct", true);
-        renderButtonGroup("ambienceGroup", ambienceOptions, "ambience", true);
-        renderButtonGroup("wallMaterialGroup", wallMaterials, "walls", true);
-        renderColorSystem();
-        showToast("已重置为默认配置");
-    }
+        const primaryKeys = Object.keys(primaryMap);
 
-    function generatePrompts(count) {
-        const hallName = document.getElementById("exhibitionName").value.trim() || "未名展厅";
-        const otherReq = document.getElementById("otherReq").value;
-        const primary = selections.primary;
-        const secondary = selections.secondary === "默认综合" ? primary : selections.secondary;
-        const styleStr = selections.styleSys.join("、") || "现代科技";
-        const floorStr = selections.floorSys.join("、") || "环氧自流平";
-        const ceilingStr = selections.ceilingSys.join("、") || "铝方通";
-        const metalStr = selections.metalSys.join("、") || "拉丝不锈钢";
-        const glassStr = selections.glassSys.join("、") || "超白玻璃";
-        const lightMatStr = selections.lightMaterialSys.join("、") || "LED灯带";
-        const craftStr = selections.craftSys.join("、") || "无缝拼接";
-        const dimStr = selections.dimensionSys.join("、") || "层高4.5m";
-        const lightingStr = selections.lighting.join("、") || "轨道射灯";
-        const cctStr = selections.cct.join("、") || "4000K";
-        const ambStr = selections.ambience.join("、") || "科技感";
-        const wallStr = selections.walls.join("、") || "微水泥";
-        const colorStr = selections.colors.join("、") || "深空蓝";
+        const styleSystemList = ["未来科技风", "AI数字展厅", "元宇宙展厅", "赛博朋克", "数据流风格", "品牌企业展厅", "产品发布展厅", "零售体验馆", "商业快闪展厅", "博物馆风格", "红色党建展厅", "非遗文化馆", "城市规划馆", "当代艺术展", "极简艺术空间", "沉浸式艺术馆", "新中式展厅", "国潮文化空间", "东方禅意空间"];
 
-        const conceptsPool = [
-            "星际穿越·数据穹顶", "悬浮光岛·全息沙盘", "时光回廊·历史轴线", "黑金秘境·权力阶梯", "垂直绿谷·生态呼吸",
-            "晶格矩阵·未来实验室", "无界视界·环形沉浸", "机械心脏·工业装置", "霓虹赛博·像素潮流", "禅意东方·格栅茶语",
-            "极简白殿·艺术留白", "量子跃迁·互动光阵", "荣耀丰碑·红色礼赞", "奢品宝盒·珠宝长廊", "像素森林·儿童科创",
-            "非遗工坊·织造匠心", "城市穹顶·沙盘剧场", "超现实艺廊·数字山水", "智舱漫游·新能源纪元", "AI元宇·生成式展场",
-            "太空舱实验室", "光影诗篇·沉浸花海", "未来指挥中心", "国潮戏台·新中式秀场", "芯片晶圆隧道",
-            "碳纤维超跑展厅", "元宇宙镜像空间", "疗愈绿洲·医疗展厅", "防务科技·国防展区", "教育未来·智慧课堂"
+        const floorSys = ["环氧自流平（工业/科技）", "金刚砂耐磨地坪", "PVC商用地胶", "SPC锁扣地板", "复合强化地板", "水磨石（商业/文化）", "微水泥地面", "岩板地面（高端）", "仿石瓷砖", "透光水泥", "黑色镜面石材", "意大利大理石（卡拉拉/爵士白）", "定制拼花地面（LOGO）", "金属嵌条地面导视", "LED互动地面", "防静电地板", "防滑橡胶地面", "模块化拼装地板", "软包地面"];
+        const ceilingSys = ["石膏板平顶", "双层石膏吊顶", "铝扣板吊顶", "PVC吊顶（临展）", "黑色喷漆裸顶（工业风）", "铝方通吊顶", "开放式管线顶", "格栅吊顶", "曲面造型吊顶", "波浪形吊顶", "镂空结构吊顶", "分区悬浮顶设计", "光带嵌入式顶面", "LED星空顶", "光纤星点顶", "全息投影顶", "灯膜柔光顶", "动态RGB天幕"];
+        const metalSys = ["铝型材", "镀锌钢板", "铁艺结构", "不锈钢304/201", "拉丝不锈钢", "镜面不锈钢", "喷砂不锈钢", "阳极氧化铝", "烤漆金属板", "黑钛不锈钢", "香槟金不锈钢", "玫瑰金金属", "铜拉丝板", "古铜做旧金属", "镂空金属板", "激光切割造型板", "金属网结构", "参数化金属曲面", "模块化拼接金属"];
+        const glassSys = ["普通透明玻璃", "超白玻璃（展厅标准）", "钢化玻璃", "磨砂玻璃", "长虹玻璃", "灰玻", "彩釉玻璃", "喷砂图案玻璃", "调光玻璃（通电透明/雾化）", "LED显示玻璃", "透明屏玻璃", "互动触控玻璃", "亚克力板（透明/磨砂/发光）", "PC耐力板", "树脂透明结构体", "光学树脂板"];
+        const lightMaterialSys = ["LED灯带", "筒灯", "射灯", "面板灯", "亚克力发光字", "灯箱布（软膜灯箱）", "导光板", "霓虹灯管", "光纤灯系统", "洗墙灯", "地脚灯", "嵌入式线性灯", "悬浮灯带", "轮廓光系统", "RGB动态灯光系统", "感应互动发光地面", "LED屏幕墙", "裸眼3D光幕", "全息投影光场"];
+        const craftSys = ["UV喷绘", "丝印工艺", "UV平板打印", "雕刻切割（CNC）", "激光切割", "烤漆工艺（汽车级）", "氟碳喷涂", "电镀（金/银/铜）", "氧化处理", "做旧工艺", "无缝拼接", "隐藏式收口", "模块化装配", "卡扣式结构", "可拆卸展陈系统", "3D浮雕雕刻", "微雕工艺", "光影雕刻", "参数化曲面加工", "数控一体化加工"];
+        const dimensionSys = ["小型展厅 100–300㎡", "中型展厅 300–1000㎡", "大型展厅 1000–5000㎡", "超大型展馆 5000㎡+", "层高3.2m–4.5m常规", "层高4m–6m商业展厅", "层高6m–12m科技馆", "层高12m–30m+展览中心", "展柜高900–1200mm", "展墙高2400–3600mm", "信息墙1800–2400mm", "主视觉墙3000–6000mm", "单人通道900mm", "双人通道1200–1500mm", "主动线1800–3000mm", "展馆主通道3000–6000mm"];
+        const lightingTypes = ["筒灯(均匀)", "面板灯(大面积)", "轨道射灯(重点)", "线性灯(导视)", "洗墙灯(墙面拉伸)", "地脚灯(导向)", "星空灯(沉浸)", "RGB全彩互动"];
+        const cctOptions = ["3000K 暖光(奢华/文化)", "4000K 中性光(商业)", "6000K 冷白(科技)", "RGB动态变色(展演)"];
+        const ambienceOptions = ["沉浸式", "未来感", "高级感", "科技感", "国潮感", "艺术感", "仪式感", "极简感", "赛博朋克", "东方禅意", "元宇宙", "光影艺术"];
+
+        const wallMaterials = ["乳胶漆", "哑光乳胶漆", "丝绒乳胶漆", "抗污乳胶漆", "防霉乳胶漆", "净味乳胶漆", "艺术漆", "微水泥", "雅晶石", "威尼斯灰泥", "肌理漆", "洞石漆", "金属艺术漆", "砂岩漆", "稻草漆", "夯土漆", "贝壳粉艺术漆", "马来漆", "仿石漆", "仿清水混凝土漆", "硅藻泥", "矿物涂料", "水泥漆", "石灰基涂料", "浮雕漆", "裂纹漆", "珠光漆", "金属颗粒漆", "木饰面", "天然木皮", "科技木皮", "胡桃木饰面", "白橡木饰面", "柚木饰面", "樱桃木饰面", "黑檀木饰面", "烟熏木饰面", "碳化木饰面", "开放漆木饰面", "封闭漆木饰面", "高光木饰面", "木格栅", "竖向木格栅", "横向木格栅", "弧形木格栅", "参数化木格栅", "穿孔木饰面", "吸音木板", "生态木", "竹木纤维板", "KD板", "木纹铝板", "木纹金属板", "不锈钢板", "拉丝不锈钢", "镜面不锈钢", "黑钛不锈钢", "香槟金不锈钢", "古铜不锈钢", "玫瑰金不锈钢", "水波纹不锈钢", "蚀刻不锈钢", "镂空不锈钢", "蜂窝不锈钢", "铝单板", "冲孔铝板", "穿孔铝板", "铝蜂窝板", "波纹铝板", "氧化铝板", "氟碳铝板", "烤漆金属板", "镀锌钢板", "铁艺板", "铜板", "黄铜板", "红铜板", "钛金板", "参数化金属墙", "金属网墙", "金属折板墙", "金属波浪墙", "石材墙", "天然大理石", "爵士白", "鱼肚白", "雪花白", "黑白根", "奢石", "洞石", "砂岩", "花岗岩", "火烧石", "水磨石", "岩板", "人造石", "石英石", "亚克力石材", "玉石板", "透光石", "文化石", "蘑菇石", "粗矿石墙", "超白玻璃", "钢化玻璃", "夹胶玻璃", "灰玻", "茶玻", "长虹玻璃", "磨砂玻璃", "彩釉玻璃", "水纹玻璃", "夹丝玻璃", "压花玻璃", "渐变玻璃", "调光玻璃", "LED玻璃", "透明显示玻璃", "互动触控玻璃", "亚克力板", "透明亚克力", "磨砂亚克力", "发光亚克力", "导光亚克力", "PC耐力板", "树脂板", "光学树脂板", "软膜灯箱", "UV灯膜", "柔光灯膜", "透光膜", "发光灯箱墙", "LED拼接墙", "小间距LED墙", "裸眼3D墙", "数字媒体墙", "投影互动墙", "全息投影墙", "全息纱幕墙", "光影艺术墙", "感应互动墙", "霓虹灯墙", "灯带发光墙", "线性灯发光墙", "像素灯墙", "动态RGB灯光墙", "皮革硬包", "PU硬包", "超纤皮硬包", "布艺软包", "吸音软包", "聚酯纤维吸音板", "穿孔吸音板", "陶铝吸音板", "木丝吸音板", "玻镁吸音板", "海藻泥吸音墙", "绿植墙", "苔藓植物墙", "仿真植物墙", "水景墙", "流水艺术墙", "参数化艺术墙", "曲面艺术墙", "雕刻艺术墙", "浮雕墙", "CNC雕刻墙", "激光雕刻墙", "3D打印艺术墙", "装置艺术墙", "机械动态墙", "AI数字纹理墙", "模块化展示墙", "磁吸展示墙", "快装展墙", "喷绘墙", "UV高清喷绘墙", "写真墙", "灯布墙", "卡布灯箱墙", "磁吸画面墙", "企业文化墙", "LOGO形象墙", "时间轴文化墙", "荣誉墙", "发光字墙", "党建文化墙", "国潮艺术墙", "新中式山水墙", "赛博朋克发光墙", "未来科技数据墙", "宇宙星空墙", "沉浸式数字艺术墙"];
+
+        // ---------- 完整颜色系统（按色系分组）----------
+        const colorGroups = [
+            { group: "红色系", colors: ["中国红", "大红", "正红", "朱红", "绯红", "深红", "酒红", "枣红", "玫红", "洋红", "玫瑰红", "珊瑚红", "砖红", "番茄红", "暗红", "血红", "胭脂红", "樱桃红", "豆沙红", "勃艮第红"] },
+            { group: "橙色系", colors: ["橙色", "亮橙", "橘橙", "蜜橙", "橙红", "橘红", "南瓜橙", "焦糖橙", "琥珀橙", "金橙", "暖橙", "杏橙", "柿子橙", "落日橙", "珊瑚橙", "浅橙"] },
+            { group: "黄色系", colors: ["明黄", "亮黄", "柠檬黄", "金黄", "鹅黄", "奶黄", "香槟黄", "土黄", "麦黄", "姜黄", "向日葵黄", "蜜蜡黄", "暖黄", "杏黄", "米黄", "芥末黄", "蛋黄", "鹅蛋黄"] },
+            { group: "绿色系", colors: ["草绿", "嫩绿", "浅绿", "翠绿", "翡翠绿", "祖母绿", "墨绿", "深绿", "橄榄绿", "军绿", "苔藓绿", "森林绿", "松石绿", "薄荷绿", "青绿", "湖绿", "孔雀绿", "竹青色", "牛油果绿", "抹茶绿", "鼠尾草绿"] },
+            { group: "蓝色系", colors: ["天蓝", "浅蓝", "湖蓝", "蔚蓝", "海蓝", "宝蓝", "深蓝", "藏蓝", "靛蓝", "孔雀蓝", "冰川蓝", "雾霾蓝", "钴蓝", "电光蓝", "皇家蓝", "普鲁士蓝", "土耳其蓝", "赛博蓝", "科技蓝"] },
+            { group: "紫色系", colors: ["浅紫", "薰衣草紫", "丁香紫", "葡萄紫", "深紫", "皇家紫", "堇紫", "蓝紫", "紫罗兰", "梦幻紫", "香芋紫", "烟紫", "灰紫", "魅影紫", "宝石紫"] },
+            { group: "粉色系", colors: ["浅粉", "樱花粉", "蜜桃粉", "玫瑰粉", "豆沙粉", "藕粉", "珊瑚粉", "裸粉", "少女粉", "莫兰迪粉", "烟粉", "奶油粉", "胭脂粉"] },
+            { group: "棕色系", colors: ["浅棕", "棕色", "深棕", "咖啡色", "可可色", "焦糖色", "巧克力色", "胡桃木色", "栗色", "原木色", "红棕色", "黄棕色", "深咖色", "摩卡色"] },
+            { group: "灰色系", colors: ["浅灰", "中灰", "深灰", "暖灰", "冷灰", "水泥灰", "银灰", "烟灰", "石墨灰", "炭灰", "太空灰", "高级灰", "莫兰迪灰", "金属灰", "工业灰"] },
+            { group: "白色系", colors: ["纯白", "暖白", "奶白", "象牙白", "米白", "珍珠白", "玉石白", "雪白", "乳白", "云白", "亚麻白", "米杏白"] },
+            { group: "黑色系", colors: ["纯黑", "雅黑", "炭黑", "墨黑", "钢琴黑", "曜石黑", "煤黑", "磨砂黑", "高级黑", "深空黑"] },
+            { group: "金属色系", colors: ["香槟金", "玫瑰金", "黄金色", "古铜金", "黄铜色", "钛金色", "铂金色", "银色", "亮银", "哑银", "不锈钢银", "铬银", "枪灰银", "拉丝金", "拉丝银"] },
+            { group: "木色系", colors: ["浅木色", "原木色", "橡木色", "胡桃木色", "柚木色", "樱桃木色", "白蜡木色", "深木色", "古典木色", "碳化木色"] },
+            { group: "自然色系", colors: ["沙色", "沙滩色", "岩石色", "泥土色", "陶土色", "石灰色", "岩灰色", "天空色", "海洋色", "森林色", "草原色", "冰川色"] },
+            { group: "莫兰迪色系", colors: ["莫兰迪粉", "莫兰迪蓝", "莫兰迪绿", "莫兰迪灰", "莫兰迪黄", "莫兰迪紫", "莫兰迪棕", "莫兰迪米色"] },
+            { group: "马卡龙色系", colors: ["马卡龙粉", "马卡龙蓝", "马卡龙绿", "马卡龙黄", "马卡龙紫", "马卡龙橙", "马卡龙奶白"] },
+            { group: "国潮色系", colors: ["中国红", "故宫红", "宫墙红", "琉璃黄", "青花蓝", "黛青色", "竹青色", "石青色", "天青色", "胭脂红", "朱砂红", "鎏金色"] },
+            { group: "科技色系", colors: ["科技蓝", "未来银", "赛博蓝", "霓虹紫", "电子蓝", "量子蓝", "激光蓝", "数字青", "电光紫", "全息银", "机械灰"] },
+            { group: "商务色系", colors: ["藏蓝", "深蓝", "深灰", "炭灰", "高级灰", "银灰", "雅黑", "香槟金", "深咖色"] },
+            { group: "医疗色系", colors: ["纯白", "浅蓝", "湖蓝", "薄荷绿", "天青色", "浅灰色"] },
+            { group: "教育色系", colors: ["书卷蓝", "知识蓝", "校园绿", "米白色", "暖黄色", "木色"] },
+            { group: "餐饮色系", colors: ["中国红", "暖黄", "橙色", "番茄红", "焦糖色", "木色", "奶油白"] },
+            { group: "高端奢华色系", colors: ["黑金", "白金", "香槟金", "玫瑰金", "深蓝金", "酒红金", "曜石黑", "皇家紫"] },
+            { group: "工业风色系", colors: ["水泥灰", "工业灰", "炭灰", "铁锈红", "枪灰色", "金属银", "深黑色"] },
+            { group: "新中式色系", colors: ["中国红", "檀木色", "胡桃木色", "竹青色", "黛青色", "米白色", "宣纸白", "古铜色"] }
         ];
-        const generated = [];
-        for (let i = 0; i < count; i++) {
-            const concept = conceptsPool[i % conceptsPool.length] + (i < conceptsPool.length ? "" : `·变奏${Math.floor(i/conceptsPool.length)+1}`);
-            let prompt = `【${hallName}】·${primary}/${secondary} · 风格体系:${styleStr} · 设计概念:${concept}\n`;
-            prompt += `▪ 地面系统：${floorStr}\n▪ 顶面系统：${ceilingStr}\n▪ 金属系统：${metalStr}\n▪ 玻璃/透明：${glassStr}\n▪ 发光材质：${lightMatStr}\n`;
-            prompt += `▪ 墙面材质：${wallStr}\n▪ 工艺体系：${craftStr}\n▪ 尺寸尺度：${dimStr}\n▪ 灯光类型：${lightingStr}\n▪ 色温设定：${cctStr}\n`;
-            prompt += `▪ 氛围关键词：${ambStr}\n▪ 主色调：${colorStr}\n${otherReq ? `▪ 定制需求：${otherReq}\n` : ''}`;
-            prompt += `▪ 展陈逻辑：${concept}，重点照明照度高于环境3~5倍，金属收口倒角5mm，所有可见材质展现真实厚度与拼接细节。\n`;
-            prompt += `【正立面铁律】相机完全正对主视觉墙/中轴，绝对零透视畸变，文字logo居中。镜头严格采用前视图(front view/orthographic/full frontal elevation/straight on)，立体层次、材质肌理、灯槽光效毫发毕现，超高清渲染。`;
-            generated.push({ name: `${i+1}. ${concept}`, prompt });
+
+        // ---------- 固定20个标准区域（完全按用户要求）----------
+        const STANDARD_ZONES = [
+            "入口形象区",
+            "前厅接待区",
+            "序厅",
+            "企业介绍区",
+            "发展历程区",
+            "产品展示区",
+            "技术展示区",
+            "场景体验区",
+            "互动体验区",
+            "案例展示区",
+            "荣誉资质区",
+            "文化展示区",
+            "洽谈区",
+            "会议区",
+            "直播区",
+            "打卡区",
+            "导视区",
+            "储物区",
+            "办公区",
+            "配套后勤区"
+        ];
+
+        // 全局变量
+        let currentDNA = null;
+        let lockedZoneList = [];
+        let selectedZones = new Set();
+        let selectedColors = new Set(["深空蓝", "电光蓝"]);
+
+        let selections = {
+            primary: "科技展厅",
+            secondary: "默认综合",
+            styleSys: ["未来科技风"],
+            floorSys: ["环氧自流平（工业/科技）"],
+            ceilingSys: ["金属格栅吊顶"],
+            metalSys: ["拉丝不锈钢"],
+            glassSys: ["超白玻璃（展厅标准）"],
+            lightMaterialSys: ["LED灯带"],
+            craftSys: ["无缝拼接"],
+            dimensionSys: ["层高4m–6m商业展厅", "主动线1800–3000mm"],
+            lighting: ["轨道射灯(重点)"],
+            cct: ["6000K 冷白(科技)"],
+            ambience: ["科技感"],
+            walls: ["微水泥"],
+            colors: ["深空蓝", "电光蓝"]
+        };
+
+        // ======================= 工具函数 ========================
+        function showToast(msg, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.textContent = msg;
+            toast.style.background = isError ? '#b91c1c' : '#D4AF37';
+            toast.style.color = isError ? '#fff' : '#0a0c12';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
         }
-        return generated;
-    }
 
-    function renderOutput() {
-        const slider = document.getElementById("groupCountSlider");
-        let count = parseInt(slider.value, 10);
-        if (isNaN(count) || count < 1) count = 20;
-        const designs = generatePrompts(count);
-        const summary = `⚜️ 展厅方案 | ${document.getElementById("exhibitionName").value} | 分类:${selections.primary}/${selections.secondary} | 风格:${selections.styleSys.join(",")} | 生成组数:${count} | 材质/灯光/色温全融合 | 严格正视图输出。`;
-        let html = `<div class="summary-card">${escapeHtml(summary)}</div><div class="prompts-grid" id="promptsGrid">`;
-        designs.forEach(d => {
-            html += `<div class="prompt-card" data-prompt="${escapeHtml(d.prompt)}"><div class="card-header"><span class="design-name">${escapeHtml(d.name)}</span><button class="copy-single">📋 复制本组</button></div><div class="prompt-text">${escapeHtml(d.prompt)}</div></div>`;
-        });
-        html += `</div>`;
-        const container = document.getElementById("dynamicContent");
-        if (container) container.innerHTML = html;
-        attachCopyEvents();
-        showToast(`✅ 已生成 ${count} 组方案`, false);
-    }
+        async function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast(successMsg);
+                    return true;
+                } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) { showToast(successMsg); return true; }
+                throw new Error();
+            } catch (e) {
+                showToast("❌ 复制失败，请手动复制", true);
+                return false;
+            }
+        }
 
-    function attachCopyEvents() {
-        document.querySelectorAll('.copy-single').forEach(btn => {
-            btn.removeEventListener('click', handleSingleCopy);
-            btn.addEventListener('click', handleSingleCopy);
-        });
+        // ======================= 渲染函数 ========================
+        function renderButtonGroup(containerId, items, groupKey, multi = true) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = "";
+            items.forEach(item => {
+                const active = selections[groupKey]?.includes(item) || false;
+                const btn = document.createElement("button");
+                btn.className = `opt-btn ${active ? 'active' : ''}`;
+                btn.textContent = item;
+                btn.addEventListener("click", () => {
+                    if (multi) {
+                        let arr = selections[groupKey] || [];
+                        if (arr.includes(item)) arr = arr.filter(i => i !== item);
+                        else arr.push(item);
+                        selections[groupKey] = arr;
+                    } else {
+                        selections[groupKey] = [item];
+                    }
+                    renderButtonGroup(containerId, items, groupKey, multi);
+                    currentDNA = null;
+                    lockedZoneList = [];
+                    selectedZones.clear();
+                    document.getElementById("dnaContent").innerHTML = "⚜️ 空间档案已解锁，请重新生成DNA。";
+                    updateZoneList();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderColorSystem() {
+            const container = document.getElementById("colorPaletteGroup");
+            if (!container) return;
+            container.innerHTML = "";
+            colorGroups.forEach(group => {
+                const groupDiv = document.createElement("div");
+                groupDiv.style.width = "100%";
+                const titleSpan = document.createElement("div");
+                titleSpan.className = "color-group-title";
+                titleSpan.textContent = group.group;
+                groupDiv.appendChild(titleSpan);
+                const btnContainer = document.createElement("div");
+                btnContainer.style.display = "flex";
+                btnContainer.style.flexWrap = "wrap";
+                btnContainer.style.gap = "6px";
+                btnContainer.style.marginBottom = "8px";
+                group.colors.forEach(c => {
+                    const active = selectedColors.has(c);
+                    const btn = document.createElement("button");
+                    btn.className = `color-btn ${active ? 'active' : ''}`;
+                    const swatch = document.createElement("span");
+                    swatch.className = "color-swatch";
+                    let bgColor = "#cccccc";
+                    if (c.includes("红")) bgColor = "#E34234";
+                    else if (c.includes("蓝")) bgColor = "#1E88E5";
+                    else if (c.includes("绿")) bgColor = "#43A047";
+                    else if (c.includes("黄")) bgColor = "#FDD835";
+                    else if (c.includes("紫")) bgColor = "#8E24AA";
+                    else if (c.includes("粉")) bgColor = "#F48FB1";
+                    else if (c.includes("棕") || c.includes("咖") || c.includes("木")) bgColor = "#8D6E63";
+                    else if (c.includes("灰")) bgColor = "#9E9E9E";
+                    else if (c.includes("白")) bgColor = "#EEEEEE";
+                    else if (c.includes("黑")) bgColor = "#212121";
+                    else if (c.includes("金")) bgColor = "#FFD700";
+                    else if (c.includes("银")) bgColor = "#C0C0C0";
+                    swatch.style.backgroundColor = bgColor;
+                    const textSpan = document.createElement("span");
+                    textSpan.textContent = c;
+                    btn.appendChild(swatch);
+                    btn.appendChild(textSpan);
+                    btn.addEventListener("click", () => {
+                        if (selectedColors.has(c)) selectedColors.delete(c);
+                        else selectedColors.add(c);
+                        selections.colors = Array.from(selectedColors);
+                        renderColorSystem();
+                        currentDNA = null;
+                        lockedZoneList = [];
+                        selectedZones.clear();
+                        document.getElementById("dnaContent").innerHTML = "⚜️ 空间档案已解锁，请重新生成DNA。";
+                    });
+                    btnContainer.appendChild(btn);
+                });
+                groupDiv.appendChild(btnContainer);
+                container.appendChild(groupDiv);
+            });
+        }
+
+        function renderPrimary() {
+            const cont = document.getElementById("primaryCatGroup");
+            if (!cont) return;
+            cont.innerHTML = "";
+            primaryKeys.forEach(key => {
+                const btn = document.createElement("button");
+                btn.className = `opt-btn ${selections.primary === key ? 'active' : ''}`;
+                btn.textContent = key;
+                btn.addEventListener("click", () => {
+                    selections.primary = key;
+                    selections.secondary = "默认综合";
+                    renderPrimary();
+                    renderSecondary();
+                    currentDNA = null;
+                    lockedZoneList = [];
+                    selectedZones.clear();
+                    updateZoneList();
+                });
+                cont.appendChild(btn);
+            });
+        }
+
+        function renderSecondary() {
+            const current = selections.primary;
+            const subs = primaryMap[current] || ["综合展馆"];
+            const container = document.getElementById("secondaryCatGroup");
+            if (!container) return;
+            container.innerHTML = "";
+            const def = document.createElement("button");
+            def.className = `opt-btn ${selections.secondary === "默认综合" ? 'active' : ''}`;
+            def.textContent = "默认综合";
+            def.addEventListener("click", () => {
+                selections.secondary = "默认综合";
+                renderSecondary();
+                currentDNA = null;
+                lockedZoneList = [];
+                selectedZones.clear();
+                updateZoneList();
+            });
+            container.appendChild(def);
+            subs.forEach(sub => {
+                const btn = document.createElement("button");
+                btn.className = `opt-btn ${selections.secondary === sub ? 'active' : ''}`;
+                btn.textContent = sub;
+                btn.addEventListener("click", () => {
+                    selections.secondary = sub;
+                    renderSecondary();
+                    currentDNA = null;
+                    lockedZoneList = [];
+                    selectedZones.clear();
+                    updateZoneList();
+                });
+                container.appendChild(btn);
+            });
+            updateZoneList();
+        }
+
+        // 使用固定20个区域
+        function getStandardZones() {
+            return STANDARD_ZONES;
+        }
+
+        function updateZoneList() {
+            let zones = (currentDNA && lockedZoneList.length > 0) ? lockedZoneList : getStandardZones();
+            const container = document.getElementById("zoneListContainer");
+            if (!container) return;
+            container.innerHTML = "";
+            zones.forEach(zone => {
+                const btn = document.createElement("button");
+                btn.className = `zone-btn ${selectedZones.has(zone) ? 'active' : ''}`;
+                btn.textContent = zone;
+                btn.addEventListener("click", () => {
+                    if (selectedZones.has(zone)) selectedZones.delete(zone);
+                    else selectedZones.add(zone);
+                    updateZoneList();
+                });
+                container.appendChild(btn);
+            });
+            if (selectedZones.size === 0 && zones.length > 0) {
+                zones.forEach(z => selectedZones.add(z));
+                updateZoneList();
+            }
+        }
+
+        function selectAllZones() {
+            let zones = (currentDNA && lockedZoneList.length > 0) ? lockedZoneList : getStandardZones();
+            zones.forEach(z => selectedZones.add(z));
+            updateZoneList();
+        }
+
+        function deselectAllZones() {
+            selectedZones.clear();
+            updateZoneList();
+        }
+
+        // ======================= AI智能适配 ========================
+        function aiAdapt() {
+            const name = document.getElementById("exhibitionName").value.trim().toLowerCase();
+            let suggestedPrimary = "科技展厅",
+                suggestedStyle = ["未来科技风"],
+                suggestedColors = ["深空蓝", "电光蓝"],
+                suggestedAmbience = ["科技感", "未来感"];
+            if (name.includes("汽车") || name.includes("车展")) {
+                suggestedPrimary = "汽车展厅";
+                suggestedStyle = ["品牌企业展厅"];
+                suggestedColors = ["香槟金", "墨黑"];
+                suggestedAmbience = ["高级感", "科技感"];
+            } else if (name.includes("党建") || name.includes("红色")) {
+                suggestedPrimary = "党建展厅";
+                suggestedStyle = ["红色党建展厅"];
+                suggestedColors = ["朱砂红", "琉璃金"];
+                suggestedAmbience = ["仪式感", "国潮感"];
+            } else if (name.includes("博物馆") || name.includes("历史")) {
+                suggestedPrimary = "博物馆展厅";
+                suggestedStyle = ["博物馆风格"];
+                suggestedColors = ["原木色", "宣纸白"];
+                suggestedAmbience = ["艺术感", "东方禅意"];
+            } else if (name.includes("艺术") || name.includes("美术馆")) {
+                suggestedPrimary = "艺术展厅";
+                suggestedStyle = ["当代艺术展"];
+                suggestedColors = ["雾白", "冷银灰"];
+                suggestedAmbience = ["艺术感", "极简感"];
+            } else if (name.includes("非遗") || name.includes("民俗")) {
+                suggestedPrimary = "非遗文化展厅";
+                suggestedStyle = ["国潮文化空间"];
+                suggestedColors = ["黛青", "琉璃金"];
+                suggestedAmbience = ["国潮感", "东方禅意"];
+            } else if (name.includes("新中式") || name.includes("茶")) {
+                suggestedPrimary = "新中式展厅";
+                suggestedStyle = ["新中式展厅"];
+                suggestedColors = ["原木色", "朱砂红"];
+                suggestedAmbience = ["东方禅意", "国潮感"];
+            } else if (name.includes("珠宝") || name.includes("奢侈品")) {
+                suggestedPrimary = "珠宝奢侈品展厅";
+                suggestedStyle = ["品牌企业展厅"];
+                suggestedColors = ["黑金", "香槟金"];
+                suggestedAmbience = ["高级感", "奢华感"];
+            }
+            selections.primary = suggestedPrimary;
+            selections.secondary = "默认综合";
+            selections.styleSys = suggestedStyle;
+            selections.ambience = suggestedAmbience;
+            selectedColors.clear();
+            suggestedColors.forEach(c => selectedColors.add(c));
+            selections.colors = Array.from(selectedColors);
+            renderPrimary();
+            renderSecondary();
+            renderButtonGroup("styleSystemGroup", styleSystemList, "styleSys", true);
+            renderButtonGroup("ambienceGroup", ambienceOptions, "ambience", true);
+            renderColorSystem();
+            currentDNA = null;
+            lockedZoneList = [];
+            selectedZones.clear();
+            updateZoneList();
+            showToast(`AI适配完成：建议分类为“${suggestedPrimary}”，风格“${suggestedStyle[0]}”，主色 ${suggestedColors.join(",")}`, false);
+        }
+
+        // ======================= DNA构建与生成 ========================
+        function buildSpaceDNA() {
+            const hallName = document.getElementById("exhibitionName").value.trim() || "未名展厅";
+            const otherReq = document.getElementById("otherReq").value;
+            const primary = selections.primary,
+                secondary = selections.secondary === "默认综合" ? primary : selections.secondary;
+            const styleStr = selections.styleSys.join("、"),
+                floorStr = selections.floorSys.join("、"),
+                ceilingStr = selections.ceilingSys.join("、"),
+                metalStr = selections.metalSys.join("、"),
+                glassStr = selections.glassSys.join("、"),
+                lightMatStr = selections.lightMaterialSys.join("、"),
+                craftStr = selections.craftSys.join("、"),
+                dimStr = selections.dimensionSys.join("、"),
+                lightingStr = selections.lighting.join("、"),
+                cctStr = selections.cct.join("、"),
+                ambStr = selections.ambience.join("、"),
+                wallStr = selections.walls.join("、"),
+                colorStr = Array.from(selectedColors).join("、");
+            return { hallName, otherReq, primary, secondary, styleStr, floorStr, ceilingStr, metalStr, glassStr, lightMatStr, craftStr, dimStr, lightingStr, cctStr, ambStr, wallStr, colorStr };
+        }
+
+        function formatDNA(dna) {
+            return `🏛️ 名称：${dna.hallName}\n📂 分类：${dna.primary}/${dna.secondary}\n🎨 风格：${dna.styleStr}\n📐 尺寸：${dna.dimStr}\n🪨 地面：${dna.floorStr}\n☁️ 顶面：${dna.ceilingStr}\n⚙️ 金属：${dna.metalStr}\n🔮 玻璃：${dna.glassStr}\n💡 发光：${dna.lightMatStr}\n🧱 墙面：${dna.wallStr}\n🛠️ 工艺：${dna.craftStr}\n💡 灯光：${dna.lightingStr}\n🌡️ 色温：${dna.cctStr}\n✨ 氛围：${dna.ambStr}\n🎨 色调：${dna.colorStr}${dna.otherReq ? `\n➕ 定制：${dna.otherReq}` : ''}`;
+        }
+
+        // 生成每个区域的独立提示词
+        function generateZonePrompt(dna, zone) {
+            const spaceDesc = `展厅总面积约${dna.dimStr.split('，')[0] || '中型'}，层高${dna.dimStr.match(/层高[\d\.]+m–[\d\.]+m/)?.[0] || '4.5m'}，动线采用环形+岛屿式结合，整体空间结构统一。`;
+
+            // 区域专属内容约束（确保画面纯净）
+            let contentConstraint = "";
+            const zoneKeyword = zone;
+            if (zoneKeyword.includes("入口形象") || zoneKeyword.includes("前厅接待") || zoneKeyword.includes("序厅")) {
+                contentConstraint = "画面中只能出现入口形象墙、接待台、总导视牌、大厅艺术装置，禁止出现产品展柜、洽谈桌椅或具体展品。";
+            } else if (zoneKeyword.includes("企业介绍") || zoneKeyword.includes("发展历程") || zoneKeyword.includes("文化展示")) {
+                contentConstraint = "画面中只能出现企业文化墙、时间轴展板、历史照片、文化标语，禁止出现产品实物、互动装置或洽谈区家具。";
+            } else if (zoneKeyword.includes("产品展示")) {
+                contentConstraint = "画面中只能出现产品陈列展柜、实物模型、产品说明牌，禁止出现品牌形象墙、洽谈区家具或互动装置。";
+            } else if (zoneKeyword.includes("技术展示") || zoneKeyword.includes("场景体验")) {
+                contentConstraint = "画面中只能出现技术原理演示、剖切模型、场景模拟装置，禁止出现传统展柜、荣誉奖杯或洽谈区。";
+            } else if (zoneKeyword.includes("互动体验")) {
+                contentConstraint = "画面中只能出现触摸屏、VR设备、体感装置、互动投影，禁止出现传统展柜或企业文化墙。";
+            } else if (zoneKeyword.includes("案例展示") || zoneKeyword.includes("荣誉资质")) {
+                contentConstraint = "画面中只能出现案例墙、项目照片、奖杯证书、资质认证墙，禁止出现产品陈列或互动装置。";
+            } else if (zoneKeyword.includes("洽谈") || zoneKeyword.includes("会议")) {
+                contentConstraint = "画面中只能出现商务洽谈桌椅、会议台、茶水吧台、私密隔断，禁止出现产品展台、荣誉奖杯或数字屏幕。";
+            } else if (zoneKeyword.includes("直播") || zoneKeyword.includes("打卡")) {
+                contentConstraint = "画面中只能出现直播设备、打卡背景墙、灯光装置、社交互动元素，禁止出现其他功能区域的展陈内容。";
+            } else if (zoneKeyword.includes("导视") || zoneKeyword.includes("储物") || zoneKeyword.includes("办公") || zoneKeyword.includes("配套后勤")) {
+                contentConstraint = `画面中只能出现${zoneKeyword}相关设施（导视牌、储物柜、办公桌椅、后勤设备等），禁止出现任何展厅展陈内容。`;
+            } else {
+                contentConstraint = `画面中只能出现与“${zoneKeyword}”功能匹配的展陈元素，严格禁止出现其他功能区域（如产品展示区、洽谈区、品牌形象区）的任何元素。`;
+            }
+
+            let prompt = `【同一展厅项目 · 空间连续性锁定】\n`;
+            prompt += `展厅项目名称：${dna.hallName}。整体规划：${dna.primary}/${dna.secondary} · ${dna.styleStr}风格。${spaceDesc}\n`;
+            prompt += `【固定DNA参数】地面：${dna.floorStr}；顶面：${dna.ceilingStr}；金属系统：${dna.metalStr}；玻璃/透明：${dna.glassStr}；发光材质：${dna.lightMatStr}；墙面材质：${dna.wallStr}；工艺：${dna.craftStr}；灯光类型：${dna.lightingStr}；色温：${dna.cctStr}；氛围：${dna.ambStr}；主色调：${dna.colorStr}。${dna.otherReq ? `定制需求：${dna.otherReq}` : ''}\n`;
+            prompt += `【当前区域】${zone}。${contentConstraint}\n`;
+            prompt += `【连续性规则】摄像机机位、焦距、角度可变化，但空间结构、装修风格、品牌VI、材质体系、色彩体系、灯光体系、整体布局必须与上述DNA完全一致，所有画面必须看起来是在同一个展厅内不同位置拍摄。\n`;
+            prompt += `【正立面铁律】相机完全正对此区域主要墙面/装置，零透视畸变，文字logo居中，清晰展示立体厚度、材质细节、灯槽光效。镜头采用前视图(front view/orthographic/full frontal elevation/straight on)。超高清8K渲染。`;
+            return prompt;
+        }
+
+        function renderOutput() {
+            if (!currentDNA) {
+                currentDNA = buildSpaceDNA();
+                lockedZoneList = getStandardZones();
+                document.getElementById("dnaContent").innerHTML =
+                    `✅ 空间档案已锁定（Space DNA）<br>${formatDNA(currentDNA).replace(/\n/g, '<br>')}<br><br>📌 已锁定20个标准区域列表`;
+                showToast("已生成并锁定整体展厅规划（Space DNA）及20个完整区域", false);
+                lockedZoneList.forEach(z => selectedZones.add(z));
+                updateZoneList();
+            }
+            if (selectedZones.size === 0) {
+                showToast("请至少选择一个区域", true);
+                return;
+            }
+
+            const zones = Array.from(selectedZones);
+            const prompts = zones.map(zone => ({
+                name: zone,
+                prompt: generateZonePrompt(currentDNA, zone)
+            }));
+
+            const summary =
+                `🧬 基于锁定DNA生成 ${prompts.length} 个区域效果图（共选中${selectedZones.size}个区域） | 展厅：${currentDNA.hallName} | 每个区域独立生成提示词，独立复制。`;
+            let html = `<div class="summary-card">${escapeHtml(summary)}</div><div class="prompts-grid">`;
+            prompts.forEach(p => {
+                html += `<div class="prompt-card" data-prompt="${escapeHtml(p.prompt)}">
+                    <div class="card-header">
+                        <span class="design-name">📌 ${escapeHtml(p.name)}</span>
+                        <button class="copy-single" data-prompt="${escapeHtml(p.prompt)}">📋 复制此区域提示词</button>
+                    </div>
+                    <div class="prompt-text">${escapeHtml(p.prompt)}</div>
+                </div>`;
+            });
+            html += `</div>`;
+            document.getElementById("dynamicContent").innerHTML = html;
+            attachCopyEvents();
+        }
+
+        // 独立复制事件绑定（每条提示词独立复制）
+        function attachCopyEvents() {
+            document.querySelectorAll('.copy-single').forEach(btn => {
+                btn.removeEventListener('click', handleSingleCopy);
+                btn.addEventListener('click', handleSingleCopy);
+            });
+            document.querySelectorAll('.prompt-card .copy-single').forEach(btn => {
+                // 确保每个按钮绑定的都是自己的提示词
+                btn.removeEventListener('click', handleSingleCopy);
+                btn.addEventListener('click', handleSingleCopy);
+            });
+        }
+
         async function handleSingleCopy(e) {
-            const card = e.currentTarget.closest('.prompt-card');
-            const textElem = card?.querySelector('.prompt-text');
-            if (textElem) await copyToClipboard(textElem.innerText, "✓ 单组复制成功");
-            else showToast("❌ 未找到复制内容", true);
+            const btn = e.currentTarget;
+            const promptText = btn.getAttribute('data-prompt') || btn.closest('.prompt-card')?.getAttribute('data-prompt');
+            // 如果按钮上没有 data-prompt，从同卡片的 prompt-text 中获取
+            let text = promptText;
+            if (!text) {
+                const card = btn.closest('.prompt-card');
+                const textElem = card?.querySelector('.prompt-text');
+                if (textElem) text = textElem.innerText;
+            }
+            if (text) {
+                await copyToClipboard(text, `✅ 已复制「${btn.closest('.prompt-card')?.querySelector('.design-name')?.textContent?.trim() || '区域'}」提示词`);
+                btn.classList.add('copied');
+                btn.textContent = '✅ 已复制';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = '📋 复制此区域提示词';
+                }, 2000);
+            } else {
+                showToast("❌ 未找到可复制的内容", true);
+            }
         }
-    }
 
-    async function copyAllPrompts() {
-        const allTexts = Array.from(document.querySelectorAll('.prompt-card .prompt-text')).map(el => el.innerText);
-        if (!allTexts.length) { showToast("❌ 没有可复制的内容，请先生成", true); return; }
-        const full = allTexts.join("\n\n--------------------\n\n");
-        await copyToClipboard(full, `✓ 全部 ${allTexts.length} 组复制成功`);
-    }
+        // 复制全部
+        async function copyAllPrompts() {
+            const allTexts = Array.from(document.querySelectorAll('.prompt-card .prompt-text')).map(el => el.innerText);
+            if (!allTexts.length) {
+                showToast("❌ 没有可复制的内容，请先生成", true);
+                return;
+            }
+            const full = allTexts.join("\n\n--------------------\n\n");
+            await copyToClipboard(full, `✅ 全部 ${allTexts.length} 组提示词复制成功`);
+        }
 
-    function escapeHtml(str) {
-        return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
-    }
+        function resetDNA() {
+            currentDNA = null;
+            lockedZoneList = [];
+            selectedZones.clear();
+            document.getElementById("dnaContent").innerHTML = "⚜️ 空间档案已重置，下次生成时将重新规划完整展厅与20个区域列表。";
+            updateZoneList();
+            showToast("Space DNA 已重置，可修改参数后重新生成整体规划", false);
+        }
 
-    function init() {
-        renderPrimary(); renderSecondary();
-        renderButtonGroup("styleSystemGroup", styleSystemList, "styleSys", true);
-        renderButtonGroup("floorSysGroup", floorSys, "floorSys", true);
-        renderButtonGroup("ceilingSysGroup", ceilingSys, "ceilingSys", true);
-        renderButtonGroup("metalSysGroup", metalSys, "metalSys", true);
-        renderButtonGroup("glassSysGroup", glassSys, "glassSys", true);
-        renderButtonGroup("lightMaterialSysGroup", lightMaterialSys, "lightMaterialSys", true);
-        renderButtonGroup("craftSysGroup", craftSys, "craftSys", true);
-        renderButtonGroup("dimensionSysGroup", dimensionSys, "dimensionSys", true);
-        renderButtonGroup("lightingTypeGroup", lightingTypes, "lighting", true);
-        renderButtonGroup("cctGroup", cctOptions, "cct", true);
-        renderButtonGroup("ambienceGroup", ambienceOptions, "ambience", true);
-        renderButtonGroup("wallMaterialGroup", wallMaterials, "walls", true);
-        renderColorSystem();
+        function escapeHtml(str) {
+            return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
+        }
 
-        const slider = document.getElementById("groupCountSlider");
-        const spanVal = document.getElementById("groupCountValue");
-        slider.addEventListener("input", () => { spanVal.innerText = slider.value; });
-        document.getElementById("generateBtn").addEventListener("click", renderOutput);
-        document.getElementById("copyAllBtn").addEventListener("click", copyAllPrompts);
-        document.getElementById("resetSelectionBtn").addEventListener("click", resetSelections);
-        renderOutput();
-    }
-    init();
-</script>
+        // ======================= 初始化 ========================
+        function init() {
+            renderPrimary();
+            renderSecondary();
+            renderButtonGroup("styleSystemGroup", styleSystemList, "styleSys", true);
+            renderButtonGroup("floorSysGroup", floorSys, "floorSys", true);
+            renderButtonGroup("ceilingSysGroup", ceilingSys, "ceilingSys", true);
+            renderButtonGroup("metalSysGroup", metalSys, "metalSys", true);
+            renderButtonGroup("glassSysGroup", glassSys, "glassSys", true);
+            renderButtonGroup("lightMaterialSysGroup", lightMaterialSys, "lightMaterialSys", true);
+            renderButtonGroup("craftSysGroup", craftSys, "craftSys", true);
+            renderButtonGroup("dimensionSysGroup", dimensionSys, "dimensionSys", true);
+            renderButtonGroup("lightingTypeGroup", lightingTypes, "lighting", true);
+            renderButtonGroup("cctGroup", cctOptions, "cct", true);
+            renderButtonGroup("ambienceGroup", ambienceOptions, "ambience", true);
+            renderButtonGroup("wallMaterialGroup", wallMaterials, "walls", true);
+            renderColorSystem();
+
+            document.getElementById("selectAllZonesBtn").addEventListener("click", selectAllZones);
+            document.getElementById("deselectAllZonesBtn").addEventListener("click", deselectAllZones);
+            document.getElementById("aiAdaptBtn").addEventListener("click", aiAdapt);
+            document.getElementById("generateBtn").addEventListener("click", renderOutput);
+            document.getElementById("copyAllBtn").addEventListener("click", copyAllPrompts);
+            document.getElementById("resetDnaBtn").addEventListener("click", resetDNA);
+
+            // 初始化区域列表（默认全选）
+            updateZoneList();
+            // 默认全选
+            setTimeout(() => {
+                selectAllZones();
+            }, 100);
+        }
+        init();
+    </script>
 </body>
 </html>
